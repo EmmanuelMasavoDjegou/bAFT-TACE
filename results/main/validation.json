@@ -1,0 +1,797 @@
+{
+  "os": [
+    [0.663237, 0.164524, 1.246975, 1.222336, 1.15954, 0.956434, 1.048272, 0.985934],
+    [0.66327, 0.164608, 1.227809, 1.223219, 1.166452, 0.978193, 1.076851, 1.017181],
+    [0.666735, 0.164273, 1.241713, 1.217622, 1.154913, 1.114155, 1.199158, 1.11545]
+  ],
+  "os_auc": [
+    {
+      "model": "ML",
+      "times": 12,
+      "AUC": 0.716481,
+      "se": 0.034654,
+      "lower": 0.64856,
+      "upper": 0.784402
+    },
+    {
+      "model": "ML",
+      "times": 24,
+      "AUC": 0.730053,
+      "se": 0.026715,
+      "lower": 0.677693,
+      "upper": 0.782413
+    },
+    {
+      "model": "ML",
+      "times": 36,
+      "AUC": 0.700336,
+      "se": 0.028817,
+      "lower": 0.643855,
+      "upper": 0.756817
+    },
+    {
+      "model": "vague",
+      "times": 12,
+      "AUC": 0.716434,
+      "se": 0.034678,
+      "lower": 0.648468,
+      "upper": 0.784401
+    },
+    {
+      "model": "vague",
+      "times": 24,
+      "AUC": 0.730268,
+      "se": 0.026709,
+      "lower": 0.677918,
+      "upper": 0.782617
+    },
+    {
+      "model": "vague",
+      "times": 36,
+      "AUC": 0.700572,
+      "se": 0.028804,
+      "lower": 0.644118,
+      "upper": 0.757026
+    },
+    {
+      "model": "horseshoe",
+      "times": 12,
+      "AUC": 0.722042,
+      "se": 0.033908,
+      "lower": 0.655583,
+      "upper": 0.788501
+    },
+    {
+      "model": "horseshoe",
+      "times": 24,
+      "AUC": 0.73476,
+      "se": 0.026239,
+      "lower": 0.683332,
+      "upper": 0.786189
+    },
+    {
+      "model": "horseshoe",
+      "times": 36,
+      "AUC": 0.703847,
+      "se": 0.029013,
+      "lower": 0.646982,
+      "upper": 0.760712
+    }
+  ],
+  "os_brier": [
+    {
+      "model": "Null model",
+      "times": 12,
+      "Brier": 0.150941,
+      "se": 0.01251,
+      "lower": 0.126421,
+      "upper": 0.175461,
+      "IPA": 0
+    },
+    {
+      "model": "Null model",
+      "times": 24,
+      "Brier": 0.247745,
+      "se": 0.002461,
+      "lower": 0.242921,
+      "upper": 0.252569,
+      "IPA": 0
+    },
+    {
+      "model": "Null model",
+      "times": 36,
+      "Brier": 0.229746,
+      "se": 0.007316,
+      "lower": 0.215407,
+      "upper": 0.244086,
+      "IPA": 0
+    },
+    {
+      "model": "ML",
+      "times": 12,
+      "Brier": 0.136827,
+      "se": 0.012918,
+      "lower": 0.111509,
+      "upper": 0.162146,
+      "IPA": 0.093504
+    },
+    {
+      "model": "ML",
+      "times": 24,
+      "Brier": 0.213054,
+      "se": 0.01013,
+      "lower": 0.193198,
+      "upper": 0.232909,
+      "IPA": 0.140029
+    },
+    {
+      "model": "ML",
+      "times": 36,
+      "Brier": 0.212956,
+      "se": 0.008635,
+      "lower": 0.196032,
+      "upper": 0.22988,
+      "IPA": 0.073082
+    },
+    {
+      "model": "vague",
+      "times": 12,
+      "Brier": 0.136664,
+      "se": 0.012826,
+      "lower": 0.111526,
+      "upper": 0.161802,
+      "IPA": 0.094582
+    },
+    {
+      "model": "vague",
+      "times": 24,
+      "Brier": 0.213235,
+      "se": 0.010028,
+      "lower": 0.19358,
+      "upper": 0.232889,
+      "IPA": 0.139297
+    },
+    {
+      "model": "vague",
+      "times": 36,
+      "Brier": 0.213242,
+      "se": 0.008493,
+      "lower": 0.196596,
+      "upper": 0.229887,
+      "IPA": 0.071839
+    },
+    {
+      "model": "horseshoe",
+      "times": 12,
+      "Brier": 0.137004,
+      "se": 0.012796,
+      "lower": 0.111925,
+      "upper": 0.162083,
+      "IPA": 0.092331
+    },
+    {
+      "model": "horseshoe",
+      "times": 24,
+      "Brier": 0.213395,
+      "se": 0.009462,
+      "lower": 0.194849,
+      "upper": 0.23194,
+      "IPA": 0.138652
+    },
+    {
+      "model": "horseshoe",
+      "times": 36,
+      "Brier": 0.21056,
+      "se": 0.008001,
+      "lower": 0.194878,
+      "upper": 0.226241,
+      "IPA": 0.083512
+    }
+  ],
+  "os_auc_c": [
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "ML",
+      "delta.AUC": -0.000046,
+      "se": 0.000441,
+      "lower": -0.000911,
+      "upper": 0.000818,
+      "p": 0.916375
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.AUC": 0.005561,
+      "se": 0.00498,
+      "lower": -0.0042,
+      "upper": 0.015322,
+      "p": 0.264125
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.AUC": 0.005608,
+      "se": 0.004996,
+      "lower": -0.004184,
+      "upper": 0.015399,
+      "p": 0.261647
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "ML",
+      "delta.AUC": 0.000214,
+      "se": 0.000422,
+      "lower": -0.000612,
+      "upper": 0.001041,
+      "p": 0.611212
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.AUC": 0.004707,
+      "se": 0.004846,
+      "lower": -0.00479,
+      "upper": 0.014205,
+      "p": 0.331351
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.AUC": 0.004493,
+      "se": 0.004849,
+      "lower": -0.005011,
+      "upper": 0.013996,
+      "p": 0.35414
+    },
+    {
+      "times": 36,
+      "model": "vague",
+      "reference": "ML",
+      "delta.AUC": 0.000236,
+      "se": 0.000528,
+      "lower": -0.0008,
+      "upper": 0.001271,
+      "p": 0.655251
+    },
+    {
+      "times": 36,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.AUC": 0.003511,
+      "se": 0.005552,
+      "lower": -0.007371,
+      "upper": 0.014394,
+      "p": 0.52712
+    },
+    {
+      "times": 36,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.AUC": 0.003276,
+      "se": 0.005522,
+      "lower": -0.007547,
+      "upper": 0.014098,
+      "p": 0.553061
+    }
+  ],
+  "os_brier_c": [
+    {
+      "times": 12,
+      "model": "ML",
+      "reference": "Null model",
+      "delta.Brier": -0.014114,
+      "se": 0.005018,
+      "lower": -0.023949,
+      "upper": -0.004278,
+      "p": 0.004918
+    },
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "Null model",
+      "delta.Brier": -0.014276,
+      "se": 0.004965,
+      "lower": -0.024008,
+      "upper": -0.004544,
+      "p": 0.004038
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "Null model",
+      "delta.Brier": -0.013937,
+      "se": 0.004338,
+      "lower": -0.022438,
+      "upper": -0.005435,
+      "p": 0.001314
+    },
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "ML",
+      "delta.Brier": -0.000163,
+      "se": 0.000111,
+      "lower": -0.000381,
+      "upper": 0.000055,
+      "p": 0.143073
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.Brier": 0.000177,
+      "se": 0.000866,
+      "lower": -0.00152,
+      "upper": 0.001874,
+      "p": 0.837973
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.Brier": 0.00034,
+      "se": 0.000822,
+      "lower": -0.001271,
+      "upper": 0.001951,
+      "p": 0.679339
+    },
+    {
+      "times": 24,
+      "model": "ML",
+      "reference": "Null model",
+      "delta.Brier": -0.034691,
+      "se": 0.008892,
+      "lower": -0.052119,
+      "upper": -0.017264,
+      "p": 0.000096
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "Null model",
+      "delta.Brier": -0.03451,
+      "se": 0.008773,
+      "lower": -0.051705,
+      "upper": -0.017315,
+      "p": 0.000084
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "Null model",
+      "delta.Brier": -0.03435,
+      "se": 0.008161,
+      "lower": -0.050345,
+      "upper": -0.018356,
+      "p": 0.000026
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "ML",
+      "delta.Brier": 0.000181,
+      "se": 0.000157,
+      "lower": -0.000127,
+      "upper": 0.000489,
+      "p": 0.248969
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.Brier": 0.000341,
+      "se": 0.001266,
+      "lower": -0.00214,
+      "upper": 0.002823,
+      "p": 0.78761
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.Brier": 0.00016,
+      "se": 0.001191,
+      "lower": -0.002174,
+      "upper": 0.002493,
+      "p": 0.893175
+    },
+    {
+      "times": 36,
+      "model": "ML",
+      "reference": "Null model",
+      "delta.Brier": -0.01679,
+      "se": 0.010663,
+      "lower": -0.03769,
+      "upper": 0.004109,
+      "p": 0.115351
+    },
+    {
+      "times": 36,
+      "model": "vague",
+      "reference": "Null model",
+      "delta.Brier": -0.016505,
+      "se": 0.010629,
+      "lower": -0.037337,
+      "upper": 0.004327,
+      "p": 0.120462
+    },
+    {
+      "times": 36,
+      "model": "horseshoe",
+      "reference": "Null model",
+      "delta.Brier": -0.019186,
+      "se": 0.00995,
+      "lower": -0.038689,
+      "upper": 0.000316,
+      "p": 0.053827
+    },
+    {
+      "times": 36,
+      "model": "vague",
+      "reference": "ML",
+      "delta.Brier": 0.000286,
+      "se": 0.000209,
+      "lower": -0.000124,
+      "upper": 0.000695,
+      "p": 0.171285
+    },
+    {
+      "times": 36,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.Brier": -0.002396,
+      "se": 0.001593,
+      "lower": -0.005519,
+      "upper": 0.000727,
+      "p": 0.132605
+    },
+    {
+      "times": 36,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.Brier": -0.002682,
+      "se": 0.001564,
+      "lower": -0.005747,
+      "upper": 0.000384,
+      "p": 0.086418
+    }
+  ],
+  "os_diff": {
+    "vague": {
+      "dC": [0.000033, -0.000717, 0.000772],
+      "dIBS": [0.000084, -0.000085, 0.000234]
+    },
+    "horseshoe": {
+      "dC": [0.003498, -0.002693, 0.009517],
+      "dIBS": [-0.000251, -0.001714, 0.001309]
+    }
+  },
+  "os_maxabs_diff_S24": [0.015709, 0.080916],
+  "cr_auc": [
+    {
+      "model": "ML",
+      "times": 12,
+      "AUC": 0.644836,
+      "se": 0.033451,
+      "lower": 0.579273,
+      "upper": 0.710399
+    },
+    {
+      "model": "ML",
+      "times": 24,
+      "AUC": 0.61502,
+      "se": 0.030278,
+      "lower": 0.555676,
+      "upper": 0.674364
+    },
+    {
+      "model": "vague",
+      "times": 12,
+      "AUC": 0.644398,
+      "se": 0.033498,
+      "lower": 0.578743,
+      "upper": 0.710054
+    },
+    {
+      "model": "vague",
+      "times": 24,
+      "AUC": 0.61446,
+      "se": 0.030289,
+      "lower": 0.555095,
+      "upper": 0.673825
+    },
+    {
+      "model": "horseshoe",
+      "times": 12,
+      "AUC": 0.647088,
+      "se": 0.033019,
+      "lower": 0.582372,
+      "upper": 0.711803
+    },
+    {
+      "model": "horseshoe",
+      "times": 24,
+      "AUC": 0.619744,
+      "se": 0.030041,
+      "lower": 0.560865,
+      "upper": 0.678622
+    }
+  ],
+  "cr_brier": [
+    {
+      "model": "Null model",
+      "times": 12,
+      "Brier": 0.189002,
+      "se": 0.010984,
+      "lower": 0.167474,
+      "upper": 0.210531,
+      "IPA": 0
+    },
+    {
+      "model": "Null model",
+      "times": 24,
+      "Brier": 0.232873,
+      "se": 0.00651,
+      "lower": 0.220113,
+      "upper": 0.245632,
+      "IPA": 0
+    },
+    {
+      "model": "ML",
+      "times": 12,
+      "Brier": 0.181706,
+      "se": 0.013557,
+      "lower": 0.155135,
+      "upper": 0.208278,
+      "IPA": 0.038602
+    },
+    {
+      "model": "ML",
+      "times": 24,
+      "Brier": 0.228182,
+      "se": 0.011001,
+      "lower": 0.20662,
+      "upper": 0.249745,
+      "IPA": 0.020142
+    },
+    {
+      "model": "vague",
+      "times": 12,
+      "Brier": 0.181268,
+      "se": 0.013417,
+      "lower": 0.154972,
+      "upper": 0.207565,
+      "IPA": 0.040919
+    },
+    {
+      "model": "vague",
+      "times": 24,
+      "Brier": 0.227877,
+      "se": 0.010894,
+      "lower": 0.206524,
+      "upper": 0.249229,
+      "IPA": 0.021455
+    },
+    {
+      "model": "horseshoe",
+      "times": 12,
+      "Brier": 0.181134,
+      "se": 0.013274,
+      "lower": 0.155117,
+      "upper": 0.20715,
+      "IPA": 0.041632
+    },
+    {
+      "model": "horseshoe",
+      "times": 24,
+      "Brier": 0.226501,
+      "se": 0.010502,
+      "lower": 0.205917,
+      "upper": 0.247084,
+      "IPA": 0.027364
+    }
+  ],
+  "cr_auc_c": [
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "ML",
+      "delta.AUC": -0.000438,
+      "se": 0.00063,
+      "lower": -0.001672,
+      "upper": 0.000797,
+      "p": 0.48711
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.AUC": 0.002252,
+      "se": 0.006756,
+      "lower": -0.01099,
+      "upper": 0.015494,
+      "p": 0.738902
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.AUC": 0.00269,
+      "se": 0.006971,
+      "lower": -0.010974,
+      "upper": 0.016353,
+      "p": 0.699637
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "ML",
+      "delta.AUC": -0.00056,
+      "se": 0.000491,
+      "lower": -0.001522,
+      "upper": 0.000402,
+      "p": 0.253911
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.AUC": 0.004724,
+      "se": 0.005921,
+      "lower": -0.006882,
+      "upper": 0.016329,
+      "p": 0.425012
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.AUC": 0.005284,
+      "se": 0.006097,
+      "lower": -0.006666,
+      "upper": 0.017233,
+      "p": 0.386138
+    }
+  ],
+  "cr_brier_c": [
+    {
+      "times": 12,
+      "model": "ML",
+      "reference": "Null model",
+      "delta.Brier": -0.007296,
+      "se": 0.006928,
+      "lower": -0.020874,
+      "upper": 0.006282,
+      "p": 0.29226
+    },
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "Null model",
+      "delta.Brier": -0.007734,
+      "se": 0.006833,
+      "lower": -0.021125,
+      "upper": 0.005658,
+      "p": 0.257671
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "Null model",
+      "delta.Brier": -0.007869,
+      "se": 0.006318,
+      "lower": -0.020252,
+      "upper": 0.004515,
+      "p": 0.212997
+    },
+    {
+      "times": 12,
+      "model": "vague",
+      "reference": "ML",
+      "delta.Brier": -0.000438,
+      "se": 0.00016,
+      "lower": -0.000752,
+      "upper": -0.000124,
+      "p": 0.006324
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.Brier": -0.000573,
+      "se": 0.001142,
+      "lower": -0.002811,
+      "upper": 0.001666,
+      "p": 0.616142
+    },
+    {
+      "times": 12,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.Brier": -0.000135,
+      "se": 0.001099,
+      "lower": -0.002289,
+      "upper": 0.002019,
+      "p": 0.90241
+    },
+    {
+      "times": 24,
+      "model": "ML",
+      "reference": "Null model",
+      "delta.Brier": -0.00469,
+      "se": 0.008263,
+      "lower": -0.020885,
+      "upper": 0.011504,
+      "p": 0.570267
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "Null model",
+      "delta.Brier": -0.004996,
+      "se": 0.008112,
+      "lower": -0.020896,
+      "upper": 0.010904,
+      "p": 0.537976
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "Null model",
+      "delta.Brier": -0.006372,
+      "se": 0.007701,
+      "lower": -0.021466,
+      "upper": 0.008722,
+      "p": 0.407992
+    },
+    {
+      "times": 24,
+      "model": "vague",
+      "reference": "ML",
+      "delta.Brier": -0.000306,
+      "se": 0.000174,
+      "lower": -0.000647,
+      "upper": 0.000035,
+      "p": 0.078712
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "ML",
+      "delta.Brier": -0.001682,
+      "se": 0.001361,
+      "lower": -0.004348,
+      "upper": 0.000985,
+      "p": 0.216405
+    },
+    {
+      "times": 24,
+      "model": "horseshoe",
+      "reference": "vague",
+      "delta.Brier": -0.001376,
+      "se": 0.001318,
+      "lower": -0.003959,
+      "upper": 0.001207,
+      "p": 0.296373
+    }
+  ],
+  "cr_oe": [
+    [1.255434, 1.237071, 1.24423],
+    [1.093284, 1.093067, 1.083659]
+  ],
+  "cr_slope": [
+    [0.644956, 0.658908, 0.705725],
+    [0.624907, 0.636296, 0.677099]
+  ],
+  "cr_maxabs_diff_F24": [0.013199, 0.085957],
+  "spread": {
+    "os_sd_risk24": [0.181727, 0.178193, 0.16435],
+    "cr_sd_F24": [0.168438, 0.165228, 0.156983]
+  }
+}
