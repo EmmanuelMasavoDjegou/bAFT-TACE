@@ -60,4 +60,4 @@ The study asks four questions:
 
 ## Contact
 
-Emmanuel Djegou (emmanueldjegou5@gmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com)
+Emmanuel Djegou, Ph.D. (emmanueldjegou5@gmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com)
