@@ -4,8 +4,7 @@
 
 ## bAFT-TACE: Bayesian Prognosis after Transarterial Chemoembolization
 
-Code for the paper **"Bayesian Prognostic Modeling of Survival and Treatment Failure After Transarterial Chemoembolization
-for Hepatocellular Carcinoma"** (Djegou & Shiha).
+Code for the paper **"Bayesian Prognostic Modeling of Survival and Treatment Failure After Transarterial Chemoembolization for Hepatocellular Carcinoma"** (Djegou & Shiha).
 Repository: <https://github.com/EmmanuelMasavoDjegou/bAFT-TACE> · License: MIT · Cite: `CITATION.cff`
 
 **bAFT-TACE** fits **B**ayesian **a**ccelerated **f**ailure **t**ime models in Stan for patients treated with **TACE**:
@@ -22,6 +21,32 @@ The study asks four questions:
 > **Patient data are not included.** The data come from a single Egyptian TACE center and cannot be shared publicly.
 > To run, the scripts need the center's workbook (`data/hcc_workbook.xlsx`). The JSON files in `results/main/` contain aggregate results only.
 
+## Key terms
+
+Plain-language definitions for readers less familiar with the statistical or the clinical vocabulary (the same definitions appear in Table 1 of the paper).
+
+**Clinical terms**
+
+- **AFP, varices, INR.** Alpha-fetoprotein, a blood tumor marker; esophageal varices, dilated veins caused by portal hypertension; international normalized ratio, a measure of blood clotting that reflects liver synthetic function.
+- **TACE failure.** Progression judged by the treating team to be no longer suitable for further TACE, with death before failure as a competing event.
+- **cTACE, mRECIST.** Conventional TACE with Lipiodol; mRECIST grades the response of the viable, contrast-enhancing tumor on imaging.
+
+**Statistical terms**
+
+- **Prior distribution.** What is assumed about a parameter before seeing the data; a vague prior assumes almost nothing, so the data dominate.
+- **Posterior distribution.** What is known about a parameter after combining the prior with the data; summarized by its median and a 95% credible interval.
+- **95% credible interval.** A range that contains the true value with 95% probability, given the model and the data; unlike a confidence interval, it can be read directly as a probability statement.
+- **Posterior probability.** The probability, given the data, that a statement is true, for example that a factor shortens survival.
+- **Posterior predictive probability.** A patient's predicted risk averaged over the uncertainty in all model parameters, with a credible interval for that patient.
+- **Shrinkage (horseshoe) prior.** A prior that pulls weak effects towards zero while leaving strong effects largely unchanged, to limit overfitting.
+- **Negligible effect.** Here, a time ratio between 0.95 and 1.05, that is, a change of less than 5% in survival time.
+- **WAIC, LOO.** Estimates of how well a model would predict new patients from the same population, used to compare models.
+- **MCMC, R-hat.** The simulation method used to draw from the posterior; R-hat close to 1 indicates that the simulations have converged.
+- **Recalibration, full update.** Two ways to adapt a model to new patients: re-estimating only its baseline (intercept and scale), or updating all coefficients.
+- **Time ratio.** The factor by which a characteristic multiplies the time to an event; 0.8 means a 20% shorter time.
+- **Discrimination, calibration.** How well the model ranks patients by risk (c, AUC), and how well predicted risks agree with observed risks (O/E and calibration slope, both ideally 1).
+- **Brier score, IPA.** Average squared error of predicted probabilities (lower is better), and its percentage reduction relative to predicting the average risk for everyone.
+
 ## Files
 
 | File | What it does |
@@ -33,9 +58,36 @@ The study asks four questions:
 | `R/64_age_bili_inr.R` | Posterior probabilities that age, bilirubin and INR shorten survival / time to failure or have negligible effects; LOO model comparison |
 | `R/65_uncertainty.R` | Individual posterior predictive distributions, 95% credible intervals and confident/uncertain classification at risk thresholds |
 | `R/66_updating.R` | Bayesian updating with the first 25–150 new patients (recalibration and full update); evaluation in later patients |
+| `R/calculator_bAFT.R`, `results/posterior/*.csv` | Calculator (base R only) giving posterior predictive survival and TACE-failure risk with 95% credible intervals, from the posterior draws (model parameters only; no patient data) |
 | `R/utils_bayes.R` | Fitting (rstan), back-transformation, posterior predictive survival and cumulative incidence |
 | `R/utils_cr.R`, `R/utils_flexsurv.R`, `R/utils_models.R`, `R/utils_data.R`, `R/utils_metrics.R` | Competing-risks tools, maximum likelihood fitters, data reading, imputation and performance measures |
 | `run_all.sh` | Compiles the Stan model and runs everything in order |
+
+## Using the models for one patient
+
+`R/calculator_bAFT.R` needs only base R and the posterior draws in `results/posterior/`. Values come from the pre-procedural assessment before the first TACE.
+
+```r
+source("R/calculator_bAFT.R")
+bAFT_predict(age = 60, afp = 25, albumin = 3.5, bilirubin = 1.1, creatinine = 0.9, hemoglobin = 12.5,
+             size = 5, smoking = 0, multiple = 1, varices = 0, diabetes = 1)
+# survival 83% (77-87%) at 1 y, 56% (46-64%) at 2 y; failure 18% (14-22%) at 1 y, 32% (26-38%) at 2 y
+```
+
+Units: age years, AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, size cm, binary inputs 0/1. See the Recommendations section of the paper before clinical use.
+
+## Priors
+
+Covariates are centred and scaled with the development means and standard deviations, and the priors refer to the standardized coefficients αⱼ.
+
+- **Vague prior:** αⱼ, the intercept μ and log σ each ~ Normal(0, 10²).
+- **Regularized horseshoe prior** (Piironen and Vehtari, 2017), for the coefficients only (intercept and log σ keep the vague prior):
+  - αⱼ ~ Normal(0, τ² λ̃ⱼ²), with λ̃ⱼ² = c² λⱼ² / (c² + τ² λⱼ²);
+  - λⱼ ~ half-Cauchy(0, 1) and τ ~ half-Cauchy(0, τ₀), with τ₀ = p₀ / {(p − p₀) √n} and a prior guess of p₀ = 3 relevant predictors among p;
+  - c² ~ Inverse-Gamma(ν/2, ν s²/2) with slab scale s = 2 and ν = 4 degrees of freedom.
+- **Updating:** recalibration re-estimates μ and log σ with normal priors centred on their development values (standard deviations 1 and 0.5); the full update uses a multivariate normal approximation of the development posterior as the prior for all parameters.
+
+These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and the prior arguments of the fitting function).
 
 ## How to run
 
@@ -58,6 +110,11 @@ The study asks four questions:
 - If a chain fails to initialize, all chains are refitted from zero initial values.
 - Covariates are standardized with development means and SDs; results are reported on the original scale.
 
+## Related papers
+
+- Structure of the overall-survival model (gamma) selected in: Djegou E, Shiha A. *Development of an Accelerated Failure Time Model for Overall Survival after Transarterial Chemoembolization and Temporal Validation against mHAP-III* (gAFT-TACE). **[Journal, volume, pages, DOI and link to be added upon publication]**
+- Structure of the TACE-failure model (log-logistic and gamma) selected in: Djegou E, Shiha A. *A Competing-Risks Accelerated Failure Time Model for Predicting Treatment Failure in Patients With Hepatocellular Carcinoma Following Initial Transarterial Chemoembolization* (crAFT-TACE). **[Journal, volume, pages, DOI and link to be added upon publication]**
+
 ## Contact
 
-Emmanuel Djegou, Ph.D. (emmanueldjegou5@gmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com)
+Emmanuel Djegou (emmanueldjegou5@gmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com)

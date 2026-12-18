@@ -1,6 +1,6 @@
 # 66_updating.R : Bayesian updating with new patients. The validation cohort is ordered by date of first TACE; the first n patients
 # (n = 25, 50, 100, 150) are used to update the models and the patients treated after the first 150 form a fixed test set.
-#   frozen      : development posterior, no updating
+#   frozen      : no updating; the development posterior is used as it is (label kept for the saved results)
 #   recalibrate : linear predictor fixed at the development posterior mean; intercept and log sigma re-estimated with priors centred
 #                 on their development values (normal, SD 1 and 0.5)
 #   full        : all parameters updated, with the development posterior (multivariate normal approximation) as the prior
