@@ -8,7 +8,7 @@ MO <- 30.4375; ALPHA <- 0.15; ALPHA_INT <- 0.01; HOR <- c(12, 24)
 # ---------- data ----------
 cr_raw <- function() {
   d <- raw_analysis()                                          # same 1,006 patients as the survival study (non-positive OS removed)
-  raw <- as.data.frame(read_excel("data/hcc_workbook.xlsx", .name_repair = "minimal")); names(raw) <- trimws(names(raw))
+  raw <- read_workbook()
   tace <- as.Date(raw[["Date of first TACE"]]); dead <- raw$dead == 1
   endd <- as.Date(ifelse(dead, as.Date(raw[["date of death"]]), as.Date(raw[["last date of fu"]])), origin = "1970-01-01")
   keep <- as.numeric(endd - tace) / MO > 0; raw <- raw[keep, ]; tace <- tace[keep]; endd <- endd[keep]; dead <- dead[keep]
@@ -78,9 +78,7 @@ fp_choose <- function(fitfun2, data, SEL, xpat) {
     base <- m2ll(fitfun2(SEL, data)); best1 <- FPP[which.min(m1)]; best2 <- cmb[, which.min(m2)]
     br <- unique(quantile(xpat[[v]], 0:5 / 5)); g <- cut(x, br, include.lowest = TRUE, labels = FALSE); g[is.na(g)] <- ifelse(x[is.na(g)] < br[1], 1, length(br) - 1)
     dd <- data; dd$gnum <- g; dd$gfac <- factor(g); pg <- lrp(fitfun2(c(others, "gfac"), dd), fitfun2(c(others, "gnum"), dd))
-    crit <- qchisq(1 - ALPHA, 1); choice <- "a_priori"; ref <- if (pg < ALPHA) base else -Inf
-    if (ref - min(m1) > crit) { choice <- "FP1"; ref <- min(m1) }
-    if (ref - min(m2) > qchisq(1 - ALPHA, if (choice == "FP1") 1 else 2)) choice <- "FP2"
+    choice <- fp_fsp(base, m1, m2, pg < ALPHA, ALPHA)
     FP[[v]] <- list(apriori = b, p_group_vs_trend = pg, fp1_power = best1, fp2_powers = best2, gain_fp1 = base - min(m1), gain_fp2 = base - min(m2), choice = choice)
     spec[[v]] <- list(base = b, form = choice, powers = switch(choice, a_priori = NA, FP1 = best1, FP2 = best2), scale = s) }
   list(FP = FP, spec = spec) }

@@ -9,14 +9,14 @@ MCMC <- list(chains = 4, warmup = 1000, iter = 3500, seed = 2024)     # 4 x 2500
 #            fractional polynomials and AIC; fixed before any Bayesian analysis) ----------
 AFP_SPEC <- list(afp = list(base = "lafp", form = "FP2", powers = c(-0.5, 0), scale = 1e5))
 OS_SEL <- c("lafp", "alb", "lbili", "lcr", "hgb", "size", "smoking", "multi", "varices", "dm")          # overall survival, gamma AFT
-F_SEL  <- c("age", "lafp", "lbili", "size", "smoking", "multi")                                         # TACE failure, log-logistic AFT
-D_SEL  <- c("lafp", "alb", "lcr", "hgb", "size", "dm", "varices", "smoking", "multi", "lbili")          # death without failure, gamma AFT
+F_SEL  <- c("age", "lafp", "lbili", "size", "smoking", "multi", "hgb", "plt")                           # TACE failure, log-logistic AFT
+D_SEL  <- c("lafp", "alb", "lcr", "hgb", "size", "dm", "varices", "smoking")                            # death without failure, gamma AFT
 SPEC <- list(OS = AFP_SPEC, F = AFP_SPEC, D = list())
 design <- function(df, SEL, spec) as.matrix(make_X(df, SEL, spec))
 
 # ---------- data: overall survival (time, status) and competing risks (ctime, cause) on the same patients ----------
 build_data <- function() {
-  d <- add_raw(cr_raw()); raw <- as.data.frame(read_excel("data/hcc_workbook.xlsx", .name_repair = "minimal")); names(raw) <- trimws(names(raw))
+  d <- add_raw(cr_raw()); raw <- read_workbook()
   tace <- as.Date(raw[["Date of first TACE"]]); dead <- raw$dead == 1
   endd <- as.Date(ifelse(dead, as.Date(raw[["date of death"]]), as.Date(raw[["last date of fu"]])), origin = "1970-01-01")
   d$tace_date <- tace[as.numeric(endd - tace) > 0]

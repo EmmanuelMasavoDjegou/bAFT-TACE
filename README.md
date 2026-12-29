@@ -4,7 +4,7 @@
 
 ## bAFT-TACE: Bayesian Prognosis after Transarterial Chemoembolization
 
-Code for the paper **"Bayesian Prognostic Modeling of Survival and Treatment Failure After Transarterial Chemoembolization for Hepatocellular Carcinoma"** (Djegou & Shiha).
+Code for the paper **"Bayesian Prognostic Modeling of Survival and Treatment Failure After Transarterial Chemoembolization for Hepatocellular Carcinoma"** (Shiha, Shiha & Djegou).
 Repository: <https://github.com/EmmanuelMasavoDjegou/bAFT-TACE> · License: MIT · Cite: `CITATION.cff`
 
 **bAFT-TACE** fits **B**ayesian **a**ccelerated **f**ailure **t**ime models in Stan for patients treated with **TACE**:
@@ -58,6 +58,7 @@ Plain-language definitions for readers less familiar with the statistical or the
 | `R/64_age_bili_inr.R` | Posterior probabilities that age, bilirubin and INR shorten survival / time to failure or have negligible effects; LOO model comparison |
 | `R/65_uncertainty.R` | Individual posterior predictive distributions, 95% credible intervals and confident/uncertain classification at risk thresholds |
 | `R/66_updating.R` | Bayesian updating with the first 25–150 new patients (recalibration and full update); evaluation in later patients |
+| `R/67_export_draws.R` | Writes the vague-prior posterior draws (model parameters only) used by the calculator |
 | `R/calculator_bAFT.R`, `results/posterior/*.csv` | Calculator (base R only) giving posterior predictive survival and TACE-failure risk with 95% credible intervals, from the posterior draws (model parameters only; no patient data) |
 | `R/utils_bayes.R` | Fitting (rstan), back-transformation, posterior predictive survival and cumulative incidence |
 | `R/utils_cr.R`, `R/utils_flexsurv.R`, `R/utils_models.R`, `R/utils_data.R`, `R/utils_metrics.R` | Competing-risks tools, maximum likelihood fitters, data reading, imputation and performance measures |
@@ -69,23 +70,23 @@ Plain-language definitions for readers less familiar with the statistical or the
 
 ```r
 source("R/calculator_bAFT.R")
-bAFT_predict(age = 60, afp = 25, albumin = 3.5, bilirubin = 1.1, creatinine = 0.9, hemoglobin = 12.5,
+bAFT_predict(age = 60, afp = 25, albumin = 3.5, bilirubin = 1.1, creatinine = 0.9, hemoglobin = 12.5, platelets = 120,
              size = 5, smoking = 0, multiple = 1, varices = 0, diabetes = 1)
-# survival 83% (77-87%) at 1 y, 56% (46-64%) at 2 y; failure 18% (14-22%) at 1 y, 32% (26-38%) at 2 y
+# survival 82% (77-87%) at 1 y, 55% (45-63%) at 2 y; failure 19% (15-24%) at 1 y, 34% (28-41%) at 2 y
 ```
 
-Units: age years, AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, size cm, binary inputs 0/1. See the Recommendations section of the paper before clinical use.
+Units: age years, AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, platelets 10^9/L, size cm, binary inputs 0/1. See the Recommendations section of the paper before clinical use.
 
 ## Priors
 
-Covariates are centred and scaled with the development means and standard deviations, and the priors refer to the standardized coefficients αⱼ.
+Covariates are centered and scaled with the development means and standard deviations, and the priors refer to the standardized coefficients αⱼ.
 
 - **Vague prior:** αⱼ, the intercept μ and log σ each ~ Normal(0, 10²).
 - **Regularized horseshoe prior** (Piironen and Vehtari, 2017), for the coefficients only (intercept and log σ keep the vague prior):
   - αⱼ ~ Normal(0, τ² λ̃ⱼ²), with λ̃ⱼ² = c² λⱼ² / (c² + τ² λⱼ²);
   - λⱼ ~ half-Cauchy(0, 1) and τ ~ half-Cauchy(0, τ₀), with τ₀ = p₀ / {(p − p₀) √n} and a prior guess of p₀ = 3 relevant predictors among p;
   - c² ~ Inverse-Gamma(ν/2, ν s²/2) with slab scale s = 2 and ν = 4 degrees of freedom.
-- **Updating:** recalibration re-estimates μ and log σ with normal priors centred on their development values (standard deviations 1 and 0.5); the full update uses a multivariate normal approximation of the development posterior as the prior for all parameters.
+- **Updating:** recalibration re-estimates μ and log σ with normal priors centered on their development values (standard deviations 1 and 0.5); the full update uses a multivariate normal approximation of the development posterior as the prior for all parameters.
 
 These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and the prior arguments of the fitting function).
 
@@ -99,22 +100,22 @@ These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and 
 
 ## Main results
 
-- **Prediction (RQ1):** with vague priors, Bayesian estimates and predictions reproduced maximum likelihood. The horseshoe prior slightly improved failure prediction (AUC 0.620 vs 0.615; calibration slope 0.68 vs 0.62) but compressed survival predictions (slope 1.20 vs 1.05). No difference was significant.
-- **Age, bilirubin, INR (RQ2):** bilirubin very probably shortens survival (P = 0.98) and time to failure (P = 0.96). Age most probably has a negligible effect on survival (P = 0.70). INR remains uncertain.
-- **Individual uncertainty (RQ3):** median width of 95% credible intervals was 17 points for 24-month survival and 16 for 24-month failure risk. 61 and 85 of 385 later patients could not be placed confidently on either side of illustrative thresholds.
+- **Prediction (RQ1):** with vague priors, Bayesian estimates and predictions reproduced maximum likelihood. The horseshoe prior slightly improved failure prediction (AUC 0.619 vs 0.611; calibration slope 0.66 vs 0.57) but compressed survival predictions (slope 1.11 vs 0.98). No difference in failure prediction was significant; of 20 comparisons with maximum likelihood, two very small Brier-score differences reached nominal significance.
+- **Age, bilirubin, INR (RQ2):** bilirubin very probably shortens survival (P = 0.99) and time to failure (P = 0.99). Age most probably has a negligible effect on survival (P = 0.70). INR remains uncertain.
+- **Individual uncertainty (RQ3):** median width of 95% credible intervals was 17 points for 24-month survival and 18 for 24-month failure risk. 61 and 85 of 381 later patients could not be placed confidently on either side of illustrative thresholds.
 - **Updating (RQ4):** recalibration with about 100 new patients corrected survival predictions (O/E 0.99). Recalibration did not stabilize failure predictions. A full update without discounting changed the models little.
 
 ## Notes
 
-- MCMC: 4 chains, 1,000 burn-in and 2,500 sampling iterations each (10,000 draws); all R-hat ≤ 1.001. Horseshoe fits use `adapt_delta = 0.999`; at most 3 divergent transitions per 10,000 draws remained.
+- MCMC: 4 chains, 1,000 burn-in and 2,500 sampling iterations each (10,000 draws); all R-hat ≤ 1.002. Horseshoe fits use `adapt_delta = 0.999`; at most 2 divergent transitions per 10,000 draws remained.
 - If a chain fails to initialize, all chains are refitted from zero initial values.
 - Covariates are standardized with development means and SDs; results are reported on the original scale.
 
 ## Related papers
 
-- Structure of the overall-survival model (gamma) selected in: Djegou E, Shiha A. *Development of an Accelerated Failure Time Model for Overall Survival after Transarterial Chemoembolization and Temporal Validation against mHAP-III* (gAFT-TACE). **[Journal, volume, pages, DOI and link to be added upon publication]**
-- Structure of the TACE-failure model (log-logistic and gamma) selected in: Djegou E, Shiha A. *A Competing-Risks Accelerated Failure Time Model for Predicting Treatment Failure in Patients With Hepatocellular Carcinoma Following Initial Transarterial Chemoembolization* (crAFT-TACE). **[Journal, volume, pages, DOI and link to be added upon publication]**
+- Structure of the overall-survival model (gamma) selected in: Shiha G, Shiha A, Djegou E. *Development of an Accelerated Failure Time Model for Overall Survival After Transarterial Chemoembolization and Temporal Validation Against mHAP-III* (gAFT-TACE). Manuscript in preparation.
+- Structure of the TACE-failure model (log-logistic and gamma) selected in: Shiha G, Shiha A, Djegou E. *A Competing-Risks Accelerated Failure Time Model for Predicting Treatment Failure in Patients With Hepatocellular Carcinoma Following Initial Transarterial Chemoembolization* (crAFT-TACE). Manuscript in preparation.
 
 ## Contact
 
-Emmanuel Djegou (emmanueldjegou5@gmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com)
+Gamal Shiha (g_shiha@hotmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com) · Emmanuel Djegou (emmanueldjegou5@gmail.com)

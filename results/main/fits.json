@@ -3,199 +3,199 @@
     "coef": [
       {
         "term": "(Intercept)",
-        "ML": 2.014144,
-        "ML_se": 0.334965,
-        "vague_median": 2.025448,
-        "vague_lo": 1.348739,
-        "vague_hi": 2.704321,
-        "vague_sd": 0.344431,
-        "horseshoe_median": 2.342232,
-        "horseshoe_lo": 1.642252,
-        "horseshoe_hi": 3.04042,
-        "horseshoe_sd": 0.359198
+        "ML": 1.771106,
+        "ML_se": 0.341512,
+        "vague_median": 1.777365,
+        "vague_lo": 1.102947,
+        "vague_hi": 2.474845,
+        "vague_sd": 0.351141,
+        "horseshoe_median": 2.084452,
+        "horseshoe_lo": 1.369929,
+        "horseshoe_hi": 2.789109,
+        "horseshoe_sd": 0.362234
       },
       {
         "term": "afp_fp1",
-        "ML": -0.002373,
-        "ML_se": 0.001006,
-        "vague_median": -0.00234,
-        "vague_lo": -0.004303,
-        "vague_hi": -0.000334,
-        "vague_sd": 0.001017,
-        "horseshoe_median": -0.000795,
-        "horseshoe_lo": -0.003208,
-        "horseshoe_hi": 0.000469,
-        "horseshoe_sd": 0.001002
+        "ML": -0.002499,
+        "ML_se": 0.001008,
+        "vague_median": -0.002475,
+        "vague_lo": -0.004424,
+        "vague_hi": -0.00044,
+        "vague_sd": 0.00101,
+        "horseshoe_median": -0.000975,
+        "horseshoe_lo": -0.003359,
+        "horseshoe_hi": 0.000427,
+        "horseshoe_sd": 0.00104
       },
       {
         "term": "afp_fp2",
-        "ML": -0.150416,
-        "ML_se": 0.026548,
-        "vague_median": -0.149293,
-        "vague_lo": -0.201722,
-        "vague_hi": -0.097271,
-        "vague_sd": 0.026944,
-        "horseshoe_median": -0.114186,
-        "horseshoe_lo": -0.174769,
-        "horseshoe_hi": -0.069143,
-        "horseshoe_sd": 0.027263
+        "ML": -0.155871,
+        "ML_se": 0.02676,
+        "vague_median": -0.155114,
+        "vague_lo": -0.207592,
+        "vague_hi": -0.099492,
+        "vague_sd": 0.027105,
+        "horseshoe_median": -0.120033,
+        "horseshoe_lo": -0.180498,
+        "horseshoe_hi": -0.072087,
+        "horseshoe_sd": 0.028207
       },
       {
         "term": "alb",
-        "ML": 0.140216,
-        "ML_se": 0.06189,
-        "vague_median": 0.142037,
-        "vague_lo": 0.017927,
-        "vague_hi": 0.264703,
-        "vague_sd": 0.062749,
-        "horseshoe_median": 0.11593,
-        "horseshoe_lo": -0.005126,
-        "horseshoe_hi": 0.248769,
-        "horseshoe_sd": 0.067401
+        "ML": 0.128158,
+        "ML_se": 0.061188,
+        "vague_median": 0.127772,
+        "vague_lo": 0.003523,
+        "vague_hi": 0.25129,
+        "vague_sd": 0.062499,
+        "horseshoe_median": 0.097694,
+        "horseshoe_lo": -0.00923,
+        "horseshoe_hi": 0.231293,
+        "horseshoe_sd": 0.065358
       },
       {
         "term": "lbili",
-        "ML": -0.177602,
-        "ML_se": 0.075064,
-        "vague_median": -0.177485,
-        "vague_lo": -0.326905,
-        "vague_hi": -0.031072,
-        "vague_sd": 0.076502,
-        "horseshoe_median": -0.133585,
-        "horseshoe_lo": -0.295647,
-        "horseshoe_hi": 0.005692,
-        "horseshoe_sd": 0.082059
+        "ML": -0.200368,
+        "ML_se": 0.074896,
+        "vague_median": -0.203174,
+        "vague_lo": -0.351718,
+        "vague_hi": -0.053168,
+        "vague_sd": 0.075984,
+        "horseshoe_median": -0.165986,
+        "horseshoe_lo": -0.326432,
+        "horseshoe_hi": -0.001017,
+        "horseshoe_sd": 0.084111
       },
       {
         "term": "lcr",
-        "ML": 0.186218,
-        "ML_se": 0.09621,
-        "vague_median": 0.187286,
-        "vague_lo": -0.003502,
-        "vague_hi": 0.378325,
-        "vague_sd": 0.098085,
-        "horseshoe_median": 0.124548,
-        "horseshoe_lo": -0.025204,
-        "horseshoe_hi": 0.329762,
-        "horseshoe_sd": 0.096574
+        "ML": 0.151263,
+        "ML_se": 0.097111,
+        "vague_median": 0.149496,
+        "vague_lo": -0.041116,
+        "vague_hi": 0.336495,
+        "vague_sd": 0.095264,
+        "horseshoe_median": 0.089339,
+        "horseshoe_lo": -0.049369,
+        "horseshoe_hi": 0.298568,
+        "horseshoe_sd": 0.093353
       },
       {
         "term": "hgb",
-        "ML": 0.042489,
-        "ML_se": 0.016065,
-        "vague_median": 0.04221,
-        "vague_lo": 0.011066,
-        "vague_hi": 0.073349,
-        "vague_sd": 0.015978,
-        "horseshoe_median": 0.032078,
-        "horseshoe_lo": -0.000476,
-        "horseshoe_hi": 0.066162,
-        "horseshoe_sd": 0.017725
+        "ML": 0.060356,
+        "ML_se": 0.016079,
+        "vague_median": 0.060448,
+        "vague_lo": 0.028741,
+        "vague_hi": 0.092236,
+        "vague_sd": 0.016354,
+        "horseshoe_median": 0.053184,
+        "horseshoe_lo": 0.016156,
+        "horseshoe_hi": 0.085708,
+        "horseshoe_sd": 0.017675
       },
       {
         "term": "size",
-        "ML": -0.075212,
-        "ML_se": 0.014091,
-        "vague_median": -0.075175,
-        "vague_lo": -0.102538,
-        "vague_hi": -0.046942,
-        "vague_sd": 0.014304,
-        "horseshoe_median": -0.070566,
-        "horseshoe_lo": -0.098627,
-        "horseshoe_hi": -0.041418,
-        "horseshoe_sd": 0.014719
+        "ML": -0.07613,
+        "ML_se": 0.014123,
+        "vague_median": -0.076499,
+        "vague_lo": -0.103668,
+        "vague_hi": -0.048066,
+        "vague_sd": 0.014339,
+        "horseshoe_median": -0.07099,
+        "horseshoe_lo": -0.099818,
+        "horseshoe_hi": -0.041922,
+        "horseshoe_sd": 0.014752
       },
       {
         "term": "smoking",
-        "ML": -0.195499,
-        "ML_se": 0.070973,
-        "vague_median": -0.194153,
-        "vague_lo": -0.336067,
-        "vague_hi": -0.048228,
-        "vague_sd": 0.072918,
-        "horseshoe_median": -0.155149,
-        "horseshoe_lo": -0.305483,
-        "horseshoe_hi": -0.000672,
-        "horseshoe_sd": 0.079571
+        "ML": -0.239518,
+        "ML_se": 0.071437,
+        "vague_median": -0.240019,
+        "vague_lo": -0.380897,
+        "vague_hi": -0.100264,
+        "vague_sd": 0.07176,
+        "horseshoe_median": -0.204688,
+        "horseshoe_lo": -0.35448,
+        "horseshoe_hi": -0.045161,
+        "horseshoe_sd": 0.078106
       },
       {
         "term": "multi",
-        "ML": -0.161556,
-        "ML_se": 0.060111,
-        "vague_median": -0.162304,
-        "vague_lo": -0.281147,
-        "vague_hi": -0.040348,
-        "vague_sd": 0.06161,
-        "horseshoe_median": -0.123004,
-        "horseshoe_lo": -0.24949,
-        "horseshoe_hi": -0.000052,
-        "horseshoe_sd": 0.064828
+        "ML": -0.160455,
+        "ML_se": 0.060259,
+        "vague_median": -0.160495,
+        "vague_lo": -0.279391,
+        "vague_hi": -0.040092,
+        "vague_sd": 0.060662,
+        "horseshoe_median": -0.123509,
+        "horseshoe_lo": -0.254125,
+        "horseshoe_hi": -0.000101,
+        "horseshoe_sd": 0.066005
       },
       {
         "term": "varices",
-        "ML": 0.259363,
-        "ML_se": 0.066685,
-        "vague_median": 0.260698,
-        "vague_lo": 0.128993,
-        "vague_hi": 0.396105,
-        "vague_sd": 0.067758,
-        "horseshoe_median": 0.219901,
-        "horseshoe_lo": 0.081326,
-        "horseshoe_hi": 0.356432,
-        "horseshoe_sd": 0.070663
+        "ML": 0.284072,
+        "ML_se": 0.066988,
+        "vague_median": 0.28513,
+        "vague_lo": 0.152114,
+        "vague_hi": 0.418156,
+        "vague_sd": 0.068148,
+        "horseshoe_median": 0.247357,
+        "horseshoe_lo": 0.109245,
+        "horseshoe_hi": 0.385022,
+        "horseshoe_sd": 0.070792
       },
       {
         "term": "dm",
-        "ML": -0.104964,
-        "ML_se": 0.07035,
-        "vague_median": -0.104338,
-        "vague_lo": -0.245452,
-        "vague_hi": 0.035416,
-        "vague_sd": 0.071767,
-        "horseshoe_median": -0.048753,
-        "horseshoe_lo": -0.20256,
-        "horseshoe_hi": 0.041411,
-        "horseshoe_sd": 0.06479
+        "ML": -0.099457,
+        "ML_se": 0.070263,
+        "vague_median": -0.099119,
+        "vague_lo": -0.234842,
+        "vague_hi": 0.039363,
+        "vague_sd": 0.070414,
+        "horseshoe_median": -0.04778,
+        "horseshoe_lo": -0.193301,
+        "horseshoe_hi": 0.045683,
+        "horseshoe_sd": 0.06328
       },
       {
         "term": "log_sigma",
-        "ML": -0.365873,
-        "ML_se": 0.027943,
-        "vague_median": -0.356081,
-        "vague_lo": -0.408676,
-        "vague_hi": -0.300028,
-        "vague_sd": 0.027896,
-        "horseshoe_median": -0.355502,
-        "horseshoe_lo": -0.41018,
-        "horseshoe_hi": -0.298752,
-        "horseshoe_sd": 0.028309
+        "ML": -0.370163,
+        "ML_se": 0.028109,
+        "vague_median": -0.359618,
+        "vague_lo": -0.415805,
+        "vague_hi": -0.303143,
+        "vague_sd": 0.028407,
+        "horseshoe_median": -0.359798,
+        "horseshoe_lo": -0.413644,
+        "horseshoe_hi": -0.30394,
+        "horseshoe_sd": 0.028237
       }
     ],
     "diag": {
       "vague": {
-        "rhat_max": 1.000179,
-        "ess_min": 8491.203726,
+        "rhat_max": 1.000239,
+        "ess_min": 9526.88965,
         "divergences": 0,
         "n_draws": 10000
       },
       "horseshoe": {
-        "rhat_max": 1.001281,
-        "ess_min": 5432.491058,
-        "divergences": 3,
+        "rhat_max": 1.000493,
+        "ess_min": 5785.807442,
+        "divergences": 2,
         "n_draws": 10000
       }
     },
     "waic": {
-      "vague": [5006.180668, 55.702814],
-      "horseshoe": [5011.867801, 54.221869]
+      "vague": [4940.278936, 55.789768],
+      "horseshoe": [4945.366305, 54.356615]
     },
     "loo": {
-      "vague": [-2503.142694, 27.852989],
-      "horseshoe": [-2505.990032, 27.112648]
+      "vague": [-2470.19833, 27.89713],
+      "horseshoe": [-2472.751167, 27.180895]
     },
     "p_waic": {
-      "vague": 13.309672,
-      "horseshoe": 13.908059
+      "vague": 13.429436,
+      "horseshoe": 14.023951
     },
     "n_par": 13,
     "loo_compare": [
@@ -206,166 +206,166 @@
       },
       {
         "model": "horseshoe",
-        "elpd_diff": -2.847337,
-        "se_diff": 2.074991
+        "elpd_diff": -2.552837,
+        "se_diff": 1.946097
       }
     ],
     "tr_vague": [
       {
         "term": "afp_fp1",
-        "TR_median": 0.997662,
-        "lo": 0.995706,
-        "hi": 0.999666,
-        "p_shorter": 0.9895
+        "TR_median": 0.997528,
+        "lo": 0.995585,
+        "hi": 0.99956,
+        "p_shorter": 0.9913
       },
       {
         "term": "afp_fp2",
-        "TR_median": 0.861316,
-        "lo": 0.817322,
-        "hi": 0.90731,
+        "TR_median": 0.856318,
+        "lo": 0.812539,
+        "hi": 0.905297,
         "p_shorter": 1
       },
       {
         "term": "alb",
-        "TR_median": 1.152619,
-        "lo": 1.018089,
-        "hi": 1.303044,
-        "p_shorter": 0.0117
+        "TR_median": 1.136294,
+        "lo": 1.003529,
+        "hi": 1.285683,
+        "p_shorter": 0.0222
       },
       {
         "term": "lbili",
-        "TR_median": 0.837374,
-        "lo": 0.721152,
-        "hi": 0.969406,
-        "p_shorter": 0.9914
+        "TR_median": 0.816137,
+        "lo": 0.703478,
+        "hi": 0.948221,
+        "p_shorter": 0.9966
       },
       {
         "term": "lcr",
-        "TR_median": 1.205972,
-        "lo": 0.996504,
-        "hi": 1.459837,
-        "p_shorter": 0.0278
+        "TR_median": 1.161249,
+        "lo": 0.959718,
+        "hi": 1.400031,
+        "p_shorter": 0.0581
       },
       {
         "term": "hgb",
-        "TR_median": 1.043114,
-        "lo": 1.011127,
-        "hi": 1.076106,
-        "p_shorter": 0.0043
+        "TR_median": 1.062312,
+        "lo": 1.029158,
+        "hi": 1.096624,
+        "p_shorter": 0.0002
       },
       {
         "term": "size",
-        "TR_median": 0.927582,
-        "lo": 0.902544,
-        "hi": 0.954143,
+        "TR_median": 0.926353,
+        "lo": 0.901524,
+        "hi": 0.953071,
         "p_shorter": 1
       },
       {
         "term": "smoking",
-        "TR_median": 0.823532,
-        "lo": 0.714575,
-        "hi": 0.952917,
-        "p_shorter": 0.9956
+        "TR_median": 0.786613,
+        "lo": 0.683248,
+        "hi": 0.904598,
+        "p_shorter": 0.9998
       },
       {
         "term": "multi",
-        "TR_median": 0.850183,
-        "lo": 0.754918,
-        "hi": 0.960455,
-        "p_shorter": 0.9952
+        "TR_median": 0.851722,
+        "lo": 0.756244,
+        "hi": 0.960701,
+        "p_shorter": 0.9965
       },
       {
         "term": "varices",
-        "TR_median": 1.297836,
-        "lo": 1.137682,
-        "hi": 1.486026,
-        "p_shorter": 0
+        "TR_median": 1.329934,
+        "lo": 1.164293,
+        "hi": 1.519158,
+        "p_shorter": 0.0001
       },
       {
         "term": "dm",
-        "TR_median": 0.900921,
-        "lo": 0.782351,
-        "hi": 1.036051,
-        "p_shorter": 0.93
+        "TR_median": 0.905635,
+        "lo": 0.790696,
+        "hi": 1.040148,
+        "p_shorter": 0.9227
       }
     ],
     "tr_horseshoe": [
       {
         "term": "afp_fp1",
-        "TR_median": 0.999205,
-        "lo": 0.996797,
-        "hi": 1.000469,
-        "p_shorter": 0.8433
+        "TR_median": 0.999026,
+        "lo": 0.996647,
+        "hi": 1.000427,
+        "p_shorter": 0.8688
       },
       {
         "term": "afp_fp2",
-        "TR_median": 0.892092,
-        "lo": 0.839651,
-        "hi": 0.933194,
+        "TR_median": 0.886891,
+        "lo": 0.834854,
+        "hi": 0.93045,
         "p_shorter": 1
       },
       {
         "term": "alb",
-        "TR_median": 1.122918,
-        "lo": 0.994887,
-        "hi": 1.282445,
-        "p_shorter": 0.0376
+        "TR_median": 1.102625,
+        "lo": 0.990813,
+        "hi": 1.260228,
+        "p_shorter": 0.052
       },
       {
         "term": "lbili",
-        "TR_median": 0.874953,
-        "lo": 0.74405,
-        "hi": 1.005708,
-        "p_shorter": 0.9589
+        "TR_median": 0.847058,
+        "lo": 0.721493,
+        "hi": 0.998983,
+        "p_shorter": 0.9764
       },
       {
         "term": "lcr",
-        "TR_median": 1.132636,
-        "lo": 0.975111,
-        "hi": 1.390637,
-        "p_shorter": 0.0793
+        "TR_median": 1.093451,
+        "lo": 0.95183,
+        "hi": 1.347928,
+        "p_shorter": 0.1377
       },
       {
         "term": "hgb",
-        "TR_median": 1.032598,
-        "lo": 0.999525,
-        "hi": 1.0684,
-        "p_shorter": 0.0308
+        "TR_median": 1.054623,
+        "lo": 1.016288,
+        "hi": 1.089488,
+        "p_shorter": 0.002
       },
       {
         "term": "size",
-        "TR_median": 0.931866,
-        "lo": 0.906081,
-        "hi": 0.959428,
+        "TR_median": 0.931471,
+        "lo": 0.905002,
+        "hi": 0.958945,
         "p_shorter": 1
       },
       {
         "term": "smoking",
-        "TR_median": 0.856287,
-        "lo": 0.736767,
-        "hi": 0.999328,
-        "p_shorter": 0.9766
+        "TR_median": 0.814902,
+        "lo": 0.701538,
+        "hi": 0.955844,
+        "p_shorter": 0.9964
       },
       {
         "term": "multi",
-        "TR_median": 0.884261,
-        "lo": 0.779198,
-        "hi": 0.999948,
-        "p_shorter": 0.9753
+        "TR_median": 0.883814,
+        "lo": 0.775595,
+        "hi": 0.999899,
+        "p_shorter": 0.9751
       },
       {
         "term": "varices",
-        "TR_median": 1.245953,
-        "lo": 1.084725,
-        "hi": 1.428225,
-        "p_shorter": 0.0004
+        "TR_median": 1.280636,
+        "lo": 1.115435,
+        "hi": 1.469647,
+        "p_shorter": 0.0001
       },
       {
         "term": "dm",
-        "TR_median": 0.952416,
-        "lo": 0.816637,
-        "hi": 1.04228,
-        "p_shorter": 0.8211
+        "TR_median": 0.953344,
+        "lo": 0.824234,
+        "hi": 1.046743,
+        "p_shorter": 0.818
       }
     ]
   },
@@ -373,149 +373,175 @@
     "coef": [
       {
         "term": "(Intercept)",
-        "ML": 2.149088,
-        "ML_se": 0.618794,
-        "vague_median": 2.138522,
-        "vague_lo": 0.919735,
-        "vague_hi": 3.369607,
-        "vague_sd": 0.630805,
-        "horseshoe_median": 2.689034,
-        "horseshoe_lo": 1.348028,
-        "horseshoe_hi": 3.790042,
-        "horseshoe_sd": 0.641592
+        "ML": 1.302136,
+        "ML_se": 0.732953,
+        "vague_median": 1.286797,
+        "vague_lo": -0.191896,
+        "vague_hi": 2.771282,
+        "vague_sd": 0.753291,
+        "horseshoe_median": 2.214435,
+        "horseshoe_lo": 0.60465,
+        "horseshoe_hi": 3.590601,
+        "horseshoe_sd": 0.770807
       },
       {
         "term": "age",
-        "ML": 0.01465,
-        "ML_se": 0.008585,
-        "vague_median": 0.015006,
-        "vague_lo": -0.001874,
-        "vague_hi": 0.032228,
-        "vague_sd": 0.008648,
-        "horseshoe_median": 0.009213,
-        "horseshoe_lo": -0.00313,
-        "horseshoe_hi": 0.0284,
-        "horseshoe_sd": 0.008719
+        "ML": 0.014036,
+        "ML_se": 0.008605,
+        "vague_median": 0.014252,
+        "vague_lo": -0.002896,
+        "vague_hi": 0.032051,
+        "vague_sd": 0.008823,
+        "horseshoe_median": 0.008946,
+        "horseshoe_lo": -0.003126,
+        "horseshoe_hi": 0.02794,
+        "horseshoe_sd": 0.008528
       },
       {
         "term": "afp_fp1",
-        "ML": -0.004625,
-        "ML_se": 0.00191,
-        "vague_median": -0.004679,
-        "vague_lo": -0.008532,
-        "vague_hi": -0.00098,
-        "vague_sd": 0.001926,
-        "horseshoe_median": -0.001574,
-        "horseshoe_lo": -0.006411,
-        "horseshoe_hi": 0.000756,
-        "horseshoe_sd": 0.001972
+        "ML": -0.004648,
+        "ML_se": 0.001933,
+        "vague_median": -0.00472,
+        "vague_lo": -0.008631,
+        "vague_hi": -0.000881,
+        "vague_sd": 0.001986,
+        "horseshoe_median": -0.001601,
+        "horseshoe_lo": -0.006425,
+        "horseshoe_hi": 0.00078,
+        "horseshoe_sd": 0.001999
       },
       {
         "term": "afp_fp2",
-        "ML": -0.257406,
-        "ML_se": 0.052561,
-        "vague_median": -0.260106,
-        "vague_lo": -0.366671,
-        "vague_hi": -0.155692,
-        "vague_sd": 0.053078,
-        "horseshoe_median": -0.185083,
-        "horseshoe_lo": -0.309929,
-        "horseshoe_hi": -0.097058,
-        "horseshoe_sd": 0.055551
+        "ML": -0.264332,
+        "ML_se": 0.053295,
+        "vague_median": -0.266665,
+        "vague_lo": -0.375151,
+        "vague_hi": -0.16116,
+        "vague_sd": 0.054905,
+        "horseshoe_median": -0.188667,
+        "horseshoe_lo": -0.314595,
+        "horseshoe_hi": -0.098622,
+        "horseshoe_sd": 0.056463
       },
       {
         "term": "lbili",
-        "ML": -0.278943,
-        "ML_se": 0.139961,
-        "vague_median": -0.282942,
-        "vague_lo": -0.557354,
-        "vague_hi": -0.00662,
-        "vague_sd": 0.141045,
-        "horseshoe_median": -0.169369,
-        "horseshoe_lo": -0.481014,
-        "horseshoe_hi": 0.044003,
-        "horseshoe_sd": 0.145055
+        "ML": -0.389848,
+        "ML_se": 0.147486,
+        "vague_median": -0.391508,
+        "vague_lo": -0.691108,
+        "vague_hi": -0.101924,
+        "vague_sd": 0.150432,
+        "horseshoe_median": -0.239975,
+        "horseshoe_lo": -0.570223,
+        "horseshoe_hi": 0.021676,
+        "horseshoe_sd": 0.164846
       },
       {
         "term": "size",
-        "ML": -0.196729,
-        "ML_se": 0.02999,
-        "vague_median": -0.19805,
-        "vague_lo": -0.261455,
-        "vague_hi": -0.138449,
-        "vague_sd": 0.030934,
-        "horseshoe_median": -0.187355,
-        "horseshoe_lo": -0.24916,
-        "horseshoe_hi": -0.127401,
-        "horseshoe_sd": 0.031207
+        "ML": -0.183075,
+        "ML_se": 0.031403,
+        "vague_median": -0.184661,
+        "vague_lo": -0.248089,
+        "vague_hi": -0.120838,
+        "vague_sd": 0.032157,
+        "horseshoe_median": -0.183534,
+        "horseshoe_lo": -0.247344,
+        "horseshoe_hi": -0.118406,
+        "horseshoe_sd": 0.032467
       },
       {
         "term": "smoking",
-        "ML": -0.159703,
-        "ML_se": 0.139745,
-        "vague_median": -0.159326,
-        "vague_lo": -0.435276,
-        "vague_hi": 0.112659,
-        "vague_sd": 0.139991,
-        "horseshoe_median": -0.07326,
-        "horseshoe_lo": -0.367343,
-        "horseshoe_hi": 0.09638,
-        "horseshoe_sd": 0.120777
+        "ML": -0.226274,
+        "ML_se": 0.140614,
+        "vague_median": -0.226949,
+        "vague_lo": -0.508356,
+        "vague_hi": 0.058407,
+        "vague_sd": 0.145652,
+        "horseshoe_median": -0.10134,
+        "horseshoe_lo": -0.415714,
+        "horseshoe_hi": 0.069758,
+        "horseshoe_sd": 0.131254
       },
       {
         "term": "multi",
-        "ML": -0.23923,
-        "ML_se": 0.118733,
-        "vague_median": -0.241011,
-        "vague_lo": -0.478962,
-        "vague_hi": -0.003346,
-        "vague_sd": 0.121531,
-        "horseshoe_median": -0.145404,
-        "horseshoe_lo": -0.411667,
-        "horseshoe_hi": 0.037061,
-        "horseshoe_sd": 0.122787
+        "ML": -0.254623,
+        "ML_se": 0.118688,
+        "vague_median": -0.255952,
+        "vague_lo": -0.493816,
+        "vague_hi": -0.019331,
+        "vague_sd": 0.121327,
+        "horseshoe_median": -0.14831,
+        "horseshoe_lo": -0.420073,
+        "horseshoe_hi": 0.032447,
+        "horseshoe_sd": 0.124612
+      },
+      {
+        "term": "hgb",
+        "ML": 0.07349,
+        "ML_se": 0.031354,
+        "vague_median": 0.073501,
+        "vague_lo": 0.008457,
+        "vague_hi": 0.136938,
+        "vague_sd": 0.032704,
+        "horseshoe_median": 0.036932,
+        "horseshoe_lo": -0.011273,
+        "horseshoe_hi": 0.108678,
+        "horseshoe_sd": 0.03325
+      },
+      {
+        "term": "plt",
+        "ML": -0.001619,
+        "ML_se": 0.000919,
+        "vague_median": -0.001647,
+        "vague_lo": -0.00348,
+        "vague_hi": 0.000215,
+        "vague_sd": 0.000937,
+        "horseshoe_median": -0.000599,
+        "horseshoe_lo": -0.002748,
+        "horseshoe_hi": 0.000493,
+        "horseshoe_sd": 0.000864
       },
       {
         "term": "log_sigma",
-        "ML": -0.285116,
-        "ML_se": 0.047204,
-        "vague_median": -0.269111,
-        "vague_lo": -0.360479,
-        "vague_hi": -0.174238,
-        "vague_sd": 0.047885,
-        "horseshoe_median": -0.270125,
-        "horseshoe_lo": -0.35998,
-        "horseshoe_hi": -0.17549,
-        "horseshoe_sd": 0.047092
+        "ML": -0.296071,
+        "ML_se": 0.047493,
+        "vague_median": -0.276699,
+        "vague_lo": -0.367307,
+        "vague_hi": -0.179048,
+        "vague_sd": 0.047908,
+        "horseshoe_median": -0.274833,
+        "horseshoe_lo": -0.366559,
+        "horseshoe_hi": -0.181476,
+        "horseshoe_sd": 0.047194
       }
     ],
     "diag": {
       "vague": {
-        "rhat_max": 1.000667,
-        "ess_min": 9149.459138,
+        "rhat_max": 1.000158,
+        "ess_min": 9450.478378,
         "divergences": 0,
         "n_draws": 10000
       },
       "horseshoe": {
-        "rhat_max": 1.000402,
-        "ess_min": 5849.764685,
+        "rhat_max": 1.001578,
+        "ess_min": 5051.093448,
         "divergences": 0,
         "n_draws": 10000
       }
     },
     "waic": {
-      "vague": [3179.557175, 99.688529],
-      "horseshoe": [3183.181826, 99.001118]
+      "vague": [3135.177322, 98.867341],
+      "horseshoe": [3140.471309, 98.201257]
     },
     "loo": {
-      "vague": [-1589.785563, 49.844373],
-      "horseshoe": [-1591.597151, 49.500628]
+      "vague": [-1567.599144, 49.433816],
+      "horseshoe": [-1570.243499, 49.100661]
     },
     "p_waic": {
-      "vague": 8.976904,
-      "horseshoe": 8.92499
+      "vague": 11.460424,
+      "horseshoe": 11.236328
     },
-    "n_par": 9,
+    "n_par": 11,
     "loo_compare": [
       {
         "model": "vague",
@@ -524,110 +550,138 @@
       },
       {
         "model": "horseshoe",
-        "elpd_diff": -1.811587,
-        "se_diff": 1.846696
+        "elpd_diff": -2.644355,
+        "se_diff": 2.319421
       }
     ],
     "tr_vague": [
       {
         "term": "age",
-        "TR_median": 1.015119,
-        "lo": 0.998127,
-        "hi": 1.032753,
-        "p_shorter": 0.0425
+        "TR_median": 1.014354,
+        "lo": 0.997108,
+        "hi": 1.03257,
+        "p_shorter": 0.0504
       },
       {
         "term": "afp_fp1",
-        "TR_median": 0.995332,
-        "lo": 0.991505,
-        "hi": 0.99902,
-        "p_shorter": 0.9929
+        "TR_median": 0.995291,
+        "lo": 0.991406,
+        "hi": 0.99912,
+        "p_shorter": 0.9923
       },
       {
         "term": "afp_fp2",
-        "TR_median": 0.77097,
-        "lo": 0.693038,
-        "hi": 0.855823,
+        "TR_median": 0.76593,
+        "lo": 0.687185,
+        "hi": 0.851156,
         "p_shorter": 1
       },
       {
         "term": "lbili",
-        "TR_median": 0.753563,
-        "lo": 0.572722,
-        "hi": 0.993402,
-        "p_shorter": 0.9764
+        "TR_median": 0.676037,
+        "lo": 0.50102,
+        "hi": 0.903098,
+        "p_shorter": 0.9961
       },
       {
         "term": "size",
-        "TR_median": 0.820329,
-        "lo": 0.76993,
-        "hi": 0.870708,
+        "TR_median": 0.831386,
+        "lo": 0.78029,
+        "hi": 0.886178,
         "p_shorter": 1
       },
       {
         "term": "smoking",
-        "TR_median": 0.852719,
-        "lo": 0.647086,
-        "hi": 1.11925,
-        "p_shorter": 0.8764
+        "TR_median": 0.796961,
+        "lo": 0.601483,
+        "hi": 1.060146,
+        "p_shorter": 0.9396
       },
       {
         "term": "multi",
-        "TR_median": 0.785833,
-        "lo": 0.619426,
-        "hi": 0.99666,
-        "p_shorter": 0.9764
+        "TR_median": 0.774179,
+        "lo": 0.610293,
+        "hi": 0.980855,
+        "p_shorter": 0.9835
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.076269,
+        "lo": 1.008493,
+        "hi": 1.146757,
+        "p_shorter": 0.0136
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.998354,
+        "lo": 0.996526,
+        "hi": 1.000215,
+        "p_shorter": 0.9592
       }
     ],
     "tr_horseshoe": [
       {
         "term": "age",
-        "TR_median": 1.009255,
-        "lo": 0.996875,
-        "hi": 1.028808,
-        "p_shorter": 0.1175
+        "TR_median": 1.008986,
+        "lo": 0.996879,
+        "hi": 1.028334,
+        "p_shorter": 0.1099
       },
       {
         "term": "afp_fp1",
-        "TR_median": 0.998427,
-        "lo": 0.99361,
-        "hi": 1.000756,
-        "p_shorter": 0.8485
+        "TR_median": 0.998401,
+        "lo": 0.993596,
+        "hi": 1.00078,
+        "p_shorter": 0.8476
       },
       {
         "term": "afp_fp2",
-        "TR_median": 0.831035,
-        "lo": 0.733499,
-        "hi": 0.907503,
-        "p_shorter": 0.9995
+        "TR_median": 0.828062,
+        "lo": 0.730084,
+        "hi": 0.906085,
+        "p_shorter": 1
       },
       {
         "term": "lbili",
-        "TR_median": 0.844198,
-        "lo": 0.618156,
-        "hi": 1.044986,
-        "p_shorter": 0.9025
+        "TR_median": 0.786648,
+        "lo": 0.565399,
+        "hi": 1.021913,
+        "p_shorter": 0.9377
       },
       {
         "term": "size",
-        "TR_median": 0.82915,
-        "lo": 0.779455,
-        "hi": 0.880381,
+        "TR_median": 0.832323,
+        "lo": 0.780872,
+        "hi": 0.888335,
         "p_shorter": 1
       },
       {
         "term": "smoking",
-        "TR_median": 0.929359,
-        "lo": 0.692572,
-        "hi": 1.101177,
-        "p_shorter": 0.7874
+        "TR_median": 0.903626,
+        "lo": 0.659869,
+        "hi": 1.072248,
+        "p_shorter": 0.8361
       },
       {
         "term": "multi",
-        "TR_median": 0.864673,
-        "lo": 0.662545,
-        "hi": 1.037756,
-        "p_shorter": 0.905
+        "TR_median": 0.862164,
+        "lo": 0.656999,
+        "hi": 1.032979,
+        "p_shorter": 0.9086
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.037623,
+        "lo": 0.988791,
+        "hi": 1.114803,
+        "p_shorter": 0.1076
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.999401,
+        "lo": 0.997256,
+        "hi": 1.000493,
+        "p_shorter": 0.8244
       }
     ]
   },
@@ -635,188 +689,162 @@
     "coef": [
       {
         "term": "(Intercept)",
-        "ML": 3.130669,
-        "ML_se": 0.398555,
-        "vague_median": 3.12648,
-        "vague_lo": 2.355164,
-        "vague_hi": 3.906637,
-        "vague_sd": 0.403381,
-        "horseshoe_median": 3.271928,
-        "horseshoe_lo": 2.413945,
-        "horseshoe_hi": 4.108299,
-        "horseshoe_sd": 0.43301
+        "ML": 3.106126,
+        "ML_se": 0.396749,
+        "vague_median": 3.101246,
+        "vague_lo": 2.307083,
+        "vague_hi": 3.892027,
+        "vague_sd": 0.403704,
+        "horseshoe_median": 3.288376,
+        "horseshoe_lo": 2.4855,
+        "horseshoe_hi": 4.110095,
+        "horseshoe_sd": 0.417471
       },
       {
         "term": "lafp",
-        "ML": -0.088252,
-        "ML_se": 0.020519,
-        "vague_median": -0.087643,
-        "vague_lo": -0.128489,
-        "vague_hi": -0.046515,
-        "vague_sd": 0.020995,
-        "horseshoe_median": -0.078463,
-        "horseshoe_lo": -0.122881,
-        "horseshoe_hi": -0.032311,
-        "horseshoe_sd": 0.0233
+        "ML": -0.087152,
+        "ML_se": 0.020888,
+        "vague_median": -0.087098,
+        "vague_lo": -0.127651,
+        "vague_hi": -0.042618,
+        "vague_sd": 0.021538,
+        "horseshoe_median": -0.078459,
+        "horseshoe_lo": -0.121164,
+        "horseshoe_hi": -0.032158,
+        "horseshoe_sd": 0.02274
       },
       {
         "term": "alb",
-        "ML": 0.168653,
-        "ML_se": 0.082652,
-        "vague_median": 0.170909,
-        "vague_lo": 0.002828,
-        "vague_hi": 0.335264,
-        "vague_sd": 0.083841,
-        "horseshoe_median": 0.159971,
-        "horseshoe_lo": -0.00303,
-        "horseshoe_hi": 0.340332,
-        "horseshoe_sd": 0.091105
+        "ML": 0.231096,
+        "ML_se": 0.078799,
+        "vague_median": 0.234346,
+        "vague_lo": 0.076453,
+        "vague_hi": 0.394683,
+        "vague_sd": 0.080855,
+        "horseshoe_median": 0.206749,
+        "horseshoe_lo": 0.025637,
+        "horseshoe_hi": 0.371583,
+        "horseshoe_sd": 0.08722
       },
       {
         "term": "lcr",
-        "ML": 0.221197,
-        "ML_se": 0.133265,
-        "vague_median": 0.224091,
-        "vague_lo": -0.043052,
-        "vague_hi": 0.486591,
-        "vague_sd": 0.135634,
-        "horseshoe_median": 0.108957,
-        "horseshoe_lo": -0.055362,
-        "horseshoe_hi": 0.416258,
-        "horseshoe_sd": 0.128882
+        "ML": 0.224603,
+        "ML_se": 0.135031,
+        "vague_median": 0.224922,
+        "vague_lo": -0.042537,
+        "vague_hi": 0.494192,
+        "vague_sd": 0.137626,
+        "horseshoe_median": 0.120195,
+        "horseshoe_lo": -0.060589,
+        "horseshoe_hi": 0.415723,
+        "horseshoe_sd": 0.129094
       },
       {
         "term": "hgb",
-        "ML": 0.066976,
-        "ML_se": 0.022619,
-        "vague_median": 0.067451,
-        "vague_lo": 0.021465,
-        "vague_hi": 0.112386,
-        "vague_sd": 0.023057,
-        "horseshoe_median": 0.045161,
-        "horseshoe_lo": -0.000833,
-        "horseshoe_hi": 0.096553,
-        "horseshoe_sd": 0.026183
+        "ML": 0.046349,
+        "ML_se": 0.022354,
+        "vague_median": 0.046374,
+        "vague_lo": 0.001959,
+        "vague_hi": 0.089608,
+        "vague_sd": 0.022512,
+        "horseshoe_median": 0.02616,
+        "horseshoe_lo": -0.006514,
+        "horseshoe_hi": 0.077484,
+        "horseshoe_sd": 0.023284
       },
       {
         "term": "size",
-        "ML": -0.040369,
-        "ML_se": 0.021271,
-        "vague_median": -0.039182,
-        "vague_lo": -0.081143,
-        "vague_hi": 0.004648,
-        "vague_sd": 0.021694,
-        "horseshoe_median": -0.015296,
-        "horseshoe_lo": -0.063802,
-        "horseshoe_hi": 0.010818,
-        "horseshoe_sd": 0.020148
+        "ML": -0.036462,
+        "ML_se": 0.021495,
+        "vague_median": -0.03547,
+        "vague_lo": -0.078111,
+        "vague_hi": 0.009569,
+        "vague_sd": 0.022248,
+        "horseshoe_median": -0.015602,
+        "horseshoe_lo": -0.06165,
+        "horseshoe_hi": 0.012555,
+        "horseshoe_sd": 0.020022
       },
       {
         "term": "dm",
-        "ML": -0.169499,
-        "ML_se": 0.094487,
-        "vague_median": -0.17109,
-        "vague_lo": -0.35698,
-        "vague_hi": 0.018701,
-        "vague_sd": 0.097053,
-        "horseshoe_median": -0.067774,
-        "horseshoe_lo": -0.279785,
-        "horseshoe_hi": 0.050595,
-        "horseshoe_sd": 0.088518
+        "ML": -0.161769,
+        "ML_se": 0.096101,
+        "vague_median": -0.164686,
+        "vague_lo": -0.35674,
+        "vague_hi": 0.033413,
+        "vague_sd": 0.100224,
+        "horseshoe_median": -0.072373,
+        "horseshoe_lo": -0.284239,
+        "horseshoe_hi": 0.050912,
+        "horseshoe_sd": 0.089844
       },
       {
         "term": "varices",
-        "ML": 0.420775,
-        "ML_se": 0.096936,
-        "vague_median": 0.430969,
-        "vague_lo": 0.23691,
-        "vague_hi": 0.634485,
-        "vague_sd": 0.101477,
-        "horseshoe_median": 0.379252,
-        "horseshoe_lo": 0.174423,
-        "horseshoe_hi": 0.580537,
-        "horseshoe_sd": 0.103302
+        "ML": 0.412584,
+        "ML_se": 0.097933,
+        "vague_median": 0.423335,
+        "vague_lo": 0.232095,
+        "vague_hi": 0.626889,
+        "vague_sd": 0.100135,
+        "horseshoe_median": 0.376143,
+        "horseshoe_lo": 0.181904,
+        "horseshoe_hi": 0.579501,
+        "horseshoe_sd": 0.101448
       },
       {
         "term": "smoking",
-        "ML": -0.158816,
-        "ML_se": 0.099405,
-        "vague_median": -0.158807,
-        "vague_lo": -0.357297,
-        "vague_hi": 0.04662,
-        "vague_sd": 0.10333,
-        "horseshoe_median": -0.056055,
-        "horseshoe_lo": -0.276036,
-        "horseshoe_hi": 0.059382,
-        "horseshoe_sd": 0.088143
-      },
-      {
-        "term": "multi",
-        "ML": -0.124854,
-        "ML_se": 0.082304,
-        "vague_median": -0.123805,
-        "vague_lo": -0.293882,
-        "vague_hi": 0.039814,
-        "vague_sd": 0.084882,
-        "horseshoe_median": -0.042881,
-        "horseshoe_lo": -0.219958,
-        "horseshoe_hi": 0.044051,
-        "horseshoe_sd": 0.070446
-      },
-      {
-        "term": "lbili",
-        "ML": -0.135903,
-        "ML_se": 0.102162,
-        "vague_median": -0.138169,
-        "vague_lo": -0.337682,
-        "vague_hi": 0.062814,
-        "vague_sd": 0.102934,
-        "horseshoe_median": -0.045153,
-        "horseshoe_lo": -0.264847,
-        "horseshoe_hi": 0.062244,
-        "horseshoe_sd": 0.085783
+        "ML": -0.187457,
+        "ML_se": 0.100353,
+        "vague_median": -0.187336,
+        "vague_lo": -0.380446,
+        "vague_hi": 0.014603,
+        "vague_sd": 0.101219,
+        "horseshoe_median": -0.083744,
+        "horseshoe_lo": -0.310345,
+        "horseshoe_hi": 0.043676,
+        "horseshoe_sd": 0.096303
       },
       {
         "term": "log_sigma",
-        "ML": -0.393974,
-        "ML_se": 0.037163,
-        "vague_median": -0.375574,
-        "vague_lo": -0.448661,
-        "vague_hi": -0.301612,
-        "vague_sd": 0.037673,
-        "horseshoe_median": -0.374037,
-        "horseshoe_lo": -0.44642,
-        "horseshoe_hi": -0.297682,
-        "horseshoe_sd": 0.03769
+        "ML": -0.3858,
+        "ML_se": 0.037219,
+        "vague_median": -0.370146,
+        "vague_lo": -0.442277,
+        "vague_hi": -0.294611,
+        "vague_sd": 0.037632,
+        "horseshoe_median": -0.370343,
+        "horseshoe_lo": -0.445421,
+        "horseshoe_hi": -0.296032,
+        "horseshoe_sd": 0.038057
       }
     ],
     "diag": {
       "vague": {
-        "rhat_max": 1.000254,
-        "ess_min": 8867.475314,
+        "rhat_max": 1.000204,
+        "ess_min": 9703.758651,
         "divergences": 0,
         "n_draws": 10000
       },
       "horseshoe": {
-        "rhat_max": 1.000988,
-        "ess_min": 5781.581785,
-        "divergences": 1,
+        "rhat_max": 1.001181,
+        "ess_min": 5921.122684,
+        "divergences": 2,
         "n_draws": 10000
       }
     },
     "waic": {
-      "vague": [2532.307871, 106.561275],
-      "horseshoe": [2536.414229, 106.235436]
+      "vague": [2508.908046, 105.809994],
+      "horseshoe": [2511.958064, 105.515028]
     },
     "loo": {
-      "vague": [-1266.188721, 53.281423],
-      "horseshoe": [-1268.239202, 53.118317]
+      "vague": [-1254.480201, 52.90543],
+      "horseshoe": [-1256.000188, 52.757735]
     },
     "p_waic": {
-      "vague": 11.917676,
-      "horseshoe": 11.572166
+      "vague": 10.002624,
+      "horseshoe": 9.843717
     },
-    "n_par": 12,
+    "n_par": 10,
     "loo_compare": [
       {
         "model": "vague",
@@ -825,152 +853,124 @@
       },
       {
         "model": "horseshoe",
-        "elpd_diff": -2.050482,
-        "se_diff": 2.078224
+        "elpd_diff": -1.519987,
+        "se_diff": 1.708533
       }
     ],
     "tr_vague": [
       {
         "term": "lafp",
-        "TR_median": 0.916087,
-        "lo": 0.879423,
-        "hi": 0.95455,
-        "p_shorter": 1
+        "TR_median": 0.916587,
+        "lo": 0.88016,
+        "hi": 0.958277,
+        "p_shorter": 0.9999
       },
       {
         "term": "alb",
-        "TR_median": 1.186383,
-        "lo": 1.002832,
-        "hi": 1.39831,
-        "p_shorter": 0.0238
-      },
-      {
-        "term": "lcr",
-        "TR_median": 1.251185,
-        "lo": 0.957861,
-        "hi": 1.62676,
-        "p_shorter": 0.0518
-      },
-      {
-        "term": "hgb",
-        "TR_median": 1.069777,
-        "lo": 1.021697,
-        "hi": 1.118945,
+        "TR_median": 1.264081,
+        "lo": 1.079452,
+        "hi": 1.483914,
         "p_shorter": 0.0019
       },
       {
+        "term": "lcr",
+        "TR_median": 1.252225,
+        "lo": 0.958355,
+        "hi": 1.639174,
+        "p_shorter": 0.0502
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.047466,
+        "lo": 1.00196,
+        "hi": 1.093745,
+        "p_shorter": 0.0192
+      },
+      {
         "term": "size",
-        "TR_median": 0.961575,
-        "lo": 0.922062,
-        "hi": 1.004659,
-        "p_shorter": 0.9605
+        "TR_median": 0.965152,
+        "lo": 0.924861,
+        "hi": 1.009615,
+        "p_shorter": 0.9389
       },
       {
         "term": "dm",
-        "TR_median": 0.842746,
-        "lo": 0.699786,
-        "hi": 1.018877,
-        "p_shorter": 0.9603
+        "TR_median": 0.84816,
+        "lo": 0.699955,
+        "hi": 1.033977,
+        "p_shorter": 0.9459
       },
       {
         "term": "varices",
-        "TR_median": 1.538748,
-        "lo": 1.267328,
-        "hi": 1.886051,
+        "TR_median": 1.527045,
+        "lo": 1.26124,
+        "hi": 1.871778,
         "p_shorter": 0
       },
       {
         "term": "smoking",
-        "TR_median": 0.853161,
-        "lo": 0.699565,
-        "hi": 1.047724,
-        "p_shorter": 0.9342
-      },
-      {
-        "term": "multi",
-        "TR_median": 0.883552,
-        "lo": 0.745364,
-        "hi": 1.040617,
-        "p_shorter": 0.9297
-      },
-      {
-        "term": "lbili",
-        "TR_median": 0.870952,
-        "lo": 0.713422,
-        "hi": 1.064829,
-        "p_shorter": 0.9114
+        "TR_median": 0.829165,
+        "lo": 0.683557,
+        "hi": 1.01471,
+        "p_shorter": 0.9657
       }
     ],
     "tr_horseshoe": [
       {
         "term": "lafp",
-        "TR_median": 0.924537,
-        "lo": 0.884369,
-        "hi": 0.968205,
-        "p_shorter": 0.9985
+        "TR_median": 0.92454,
+        "lo": 0.885888,
+        "hi": 0.968354,
+        "p_shorter": 0.9995
       },
       {
         "term": "alb",
-        "TR_median": 1.173477,
-        "lo": 0.996974,
-        "hi": 1.405413,
-        "p_shorter": 0.0343
+        "TR_median": 1.229674,
+        "lo": 1.025969,
+        "hi": 1.450028,
+        "p_shorter": 0.0097
       },
       {
         "term": "lcr",
-        "TR_median": 1.115115,
-        "lo": 0.946143,
-        "hi": 1.516278,
-        "p_shorter": 0.1477
+        "TR_median": 1.127717,
+        "lo": 0.94121,
+        "hi": 1.515465,
+        "p_shorter": 0.1368
       },
       {
         "term": "hgb",
-        "TR_median": 1.046196,
-        "lo": 0.999167,
-        "hi": 1.101368,
-        "p_shorter": 0.033
+        "TR_median": 1.026505,
+        "lo": 0.993507,
+        "hi": 1.080565,
+        "p_shorter": 0.0994
       },
       {
         "term": "size",
-        "TR_median": 0.98482,
-        "lo": 0.93819,
-        "hi": 1.010877,
-        "p_shorter": 0.8315
+        "TR_median": 0.984519,
+        "lo": 0.940212,
+        "hi": 1.012634,
+        "p_shorter": 0.8269
       },
       {
         "term": "dm",
-        "TR_median": 0.934472,
-        "lo": 0.755946,
-        "hi": 1.051897,
-        "p_shorter": 0.8322
+        "TR_median": 0.930184,
+        "lo": 0.752587,
+        "hi": 1.05223,
+        "p_shorter": 0.8419
       },
       {
         "term": "varices",
-        "TR_median": 1.461191,
-        "lo": 1.190559,
-        "hi": 1.786997,
+        "TR_median": 1.456655,
+        "lo": 1.199499,
+        "hi": 1.785147,
         "p_shorter": 0.0001
       },
       {
         "term": "smoking",
-        "TR_median": 0.945487,
-        "lo": 0.758786,
-        "hi": 1.061181,
-        "p_shorter": 0.8008
-      },
-      {
-        "term": "multi",
-        "TR_median": 0.958026,
-        "lo": 0.802552,
-        "hi": 1.045036,
-        "p_shorter": 0.8032
-      },
-      {
-        "term": "lbili",
-        "TR_median": 0.955851,
-        "lo": 0.767324,
-        "hi": 1.064222,
-        "p_shorter": 0.7752
+        "TR_median": 0.919667,
+        "lo": 0.733194,
+        "hi": 1.044644,
+        "p_shorter": 0.8567
       }
     ]
   }

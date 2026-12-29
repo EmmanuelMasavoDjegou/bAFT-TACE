@@ -1,10 +1,10 @@
 {
-  "n_dev": 621,
-  "n_val": 385,
-  "deaths_dev": 552,
-  "deaths_val": 266,
-  "fail_dev": 317,
-  "fail_val": 155,
-  "cdeath_dev": 245,
-  "cdeath_val": 127
+  "n_dev": 613,
+  "n_val": 381,
+  "deaths_dev": 546,
+  "deaths_val": 262,
+  "fail_dev": 313,
+  "fail_val": 152,
+  "cdeath_dev": 243,
+  "cdeath_val": 126
 }

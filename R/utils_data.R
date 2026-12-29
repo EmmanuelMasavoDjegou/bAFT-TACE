@@ -5,9 +5,33 @@ suppressMessages({library(survival); library(mice); library(readxl)})
 #   test-set predictors are imputed from a predictor-only imputation model estimated on the training rows (mice 'ignore'), never with test outcomes
 POOL <- c("age", "male", "daa", "dm", "htn", "smoking", "ps1", "lafp", "alb", "lbili", "inr", "lcr", "plt", "hgb", "childB", "size", "multi", "varices", "ascites")
 
+
+# ---- analysis cohort (final, after the clinical team's review of December 2026) ----
+# Reads the center's workbook and applies the predefined criteria and the data corrections confirmed by the clinical team:
+#   * one patient with a date of death before the first TACE is excluded (data error);
+#   * nine patients with a first TACE dated before the date of diagnosis are excluded (data-entry errors);
+#   * three patients with portal vein invasion recorded at baseline are excluded (exclusion criterion: main portal vein invasion).
+# The other predefined criteria (Child-Pugh C, extrahepatic metastases, previous liver-directed therapy, missing survival data)
+# exclude no further patient in the workbook. ALBI score and grade are recalculated for every patient from bilirubin and albumin:
+#   ALBI = 0.66 x log10(bilirubin, umol/L) - 0.085 x albumin (g/L); grade 1 <= -2.60 < grade 2 <= -1.39 < grade 3.
+read_workbook <- function(path = "data/hcc_workbook.xlsx", flow = FALSE) {
+  raw <- as.data.frame(readxl::read_excel(path, .name_repair = "minimal")); names(raw) <- trimws(names(raw))
+  tace <- as.Date(raw[["Date of first TACE"]]); dx <- as.Date(raw[["Date of initial diagnosis"]]); dead <- raw$dead == 1
+  endd <- as.Date(ifelse(dead, as.Date(raw[["date of death"]]), as.Date(raw[["last date of fu"]])), origin = "1970-01-01")
+  ex_death <- as.numeric(endd - tace) <= 0; ex_dx <- !ex_death & tace < dx; ex_pvi <- !ex_death & !ex_dx & raw[["PV invasion"]] == 1
+  keep <- !(ex_death | ex_dx | ex_pvi)
+  if (flow) return(list(workbook = nrow(raw), death_before_tace = sum(ex_death), tace_before_diagnosis = sum(ex_dx),
+    baseline_pv_invasion = sum(ex_pvi), childpugh_C = sum(raw[["Child-Pugh Class"]] == 3, na.rm = TRUE),
+    extrahepatic_baseline = sum(raw[["Abd LN"]] == 1 | raw[["Bone Met."]] == 1, na.rm = TRUE), analysed = sum(keep)))
+  raw <- raw[keep, ]; rownames(raw) <- NULL
+  sc <- 0.66 * log10(raw[["Total Bilirubin"]] * 17.1) - 0.085 * (raw$Alb * 10)
+  raw$ALBI_recorded <- raw$ALBI; raw$ALBI_score <- sc
+  raw$ALBI <- ifelse(sc <= -2.60, 1L, ifelse(sc <= -1.39, 2L, 3L))
+  raw }
+
 # ---- raw analysis data with missing values left in place (same rows and order as data/analysis.csv) ----
 raw_analysis <- function() {
-  raw <- as.data.frame(read_excel("data/hcc_workbook.xlsx", .name_repair = "minimal")); names(raw) <- trimws(names(raw))
+  raw <- read_workbook()
   MO <- 30.4375; tace <- as.Date(raw[["Date of first TACE"]]); dead <- raw$dead == 1
   endd <- as.Date(ifelse(dead, as.Date(raw[["date of death"]]), as.Date(raw[["last date of fu"]])), origin = "1970-01-01")
   d <- data.frame(time = as.numeric(endd - tace) / MO, status = as.integer(dead), period = ifelse(tace < as.Date("2021-01-01"), "dev", "val"),

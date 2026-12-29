@@ -2,13 +2,16 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the accompanying article."
 title: "bAFT-TACE: code for 'Bayesian Prognostic Modeling of Survival and Treatment Failure After Transarterial Chemoembolization for Hepatocellular Carcinoma'"
 authors:
-  - family-names: Djegou
-    given-names: Emmanuel
-    email: emmanueldjegou5@gmail.com
+  - family-names: Shiha
+    given-names: Gamal
+    email: g_shiha@hotmail.com
   - family-names: Shiha
     given-names: Ahmed
     email: Ahmedgshiha@gmail.com
+  - family-names: Djegou
+    given-names: Emmanuel
+    email: emmanueldjegou5@gmail.com
 repository-code: "https://github.com/EmmanuelMasavoDjegou/bAFT-TACE"
 license: MIT
-version: "1.1"
-date-released: "2026-12-17"
+version: "2.0"
+date-released: "2026-12-27"

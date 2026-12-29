@@ -19,6 +19,13 @@ add_raw <- function(d) { d$afp <- exp(d$lafp); d$bili <- exp(d$lbili); d$cr <- e
 FPP <- c(-2, -1, -0.5, 0, 0.5, 1, 2, 3)
 fp_scale <- function(x) 10^floor(log10(max(x)))      # FP selection is invariant to scaling; this only avoids overflow
 fp_term <- function(x, p, s) { z <- x / s; if (p == 0) log(z) else z^p }
+# Royston-Sauerbrei function selection procedure (FSP), applied only where the grouping test has detected non-linearity:
+# FP2 vs the pre-specified form on 3 d.f. (two coefficients and two estimated powers against one coefficient);
+# if significant, FP2 vs FP1 on 2 d.f.; otherwise the pre-specified form is kept. All tests at the 15% level.
+fp_fsp <- function(base, m1, m2, detected, alpha) {
+  if (!detected) return("a_priori")
+  if (base - min(m2) <= qchisq(1 - alpha, 3)) return("a_priori")
+  if (min(m1) - min(m2) > qchisq(1 - alpha, 2)) "FP2" else "FP1" }
 fp_basis <- function(x, pw, s) { if (length(pw) == 1) return(cbind(fp_term(x, pw, s)))
   if (pw[1] == pw[2]) return(cbind(fp_term(x, pw[1], s), fp_term(x, pw[1], s) * log(x / s)))
   cbind(fp_term(x, pw[1], s), fp_term(x, pw[2], s)) }

@@ -36,7 +36,7 @@ saveRDS(list(S = S, Fc = Fc), "results/main/val_preds.rds")
 FR <- fromJSON("results/main/fits.json")
 cairo_pdf("results/main/fig/coef_compare.pdf", width = 10, height = 4.2); par(mfrow = c(1, 2), mar = c(4, 8.5, 2.2, 1), cex = .8)
 lab <- c(afp_fp1 = "AFP^-1/2 term", afp_fp2 = "log AFP term", alb = "Albumin", lbili = "log bilirubin", lcr = "log creatinine", hgb = "Hemoglobin", size = "Tumor size",
-  smoking = "Smoking", multi = "Multiple tumors", varices = "Varices", dm = "Diabetes", age = "Age")
+  smoking = "Smoking", multi = "Multiple tumors", varices = "Varices", dm = "Diabetes", age = "Age", plt = "Platelets")
 for (m in c("OS", "F")) { cf <- FR[[m]]$coef; cf <- cf[!cf$term %in% c("(Intercept)", "log_sigma", "afp_fp1"), ]; k <- nrow(cf)
   xr <- range(exp(c(cf$ML - 2 * cf$ML_se, cf$ML + 2 * cf$ML_se, cf$horseshoe_lo, cf$horseshoe_hi)))
   plot(NA, xlim = xr, ylim = c(.5, k + .5), log = "x", yaxt = "n", ylab = "", xlab = "Time ratio (95% interval)"); abline(v = 1, lty = 3)
