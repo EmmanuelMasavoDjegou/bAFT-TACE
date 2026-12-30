@@ -118,4 +118,4 @@ These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and 
 
 ## Contact
 
-Gamal Shiha (g_shiha@hotmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com) · Emmanuel Djegou (emmanueldjegou5@gmail.com)
+Gamal Shiha (g_shiha@hotmail.com) · Ahmed Shiha (Ahmedgshiha@gmail.com) · Emmanuel Djegou (emmanueldjegou5@gmail.com)
