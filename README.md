@@ -59,6 +59,13 @@ Plain-language definitions for readers less familiar with the statistical or the
 | `R/65_uncertainty.R` | Individual posterior predictive distributions, 95% credible intervals and confident/uncertain classification at risk thresholds |
 | `R/66_updating.R` | Bayesian updating with the first 25–150 new patients (recalibration and full update); evaluation in later patients |
 | `R/67_export_draws.R` | Writes the vague-prior posterior draws (model parameters only) used by the calculator |
+| `R/68_diagnostics.R` | MCMC diagnostics (rank-normalized R-hat, bulk/tail ESS, MCSE, E-BFMI, tree depth), trace and rank plots, posterior predictive checks, numerical checks of the cumulative incidence |
+| `R/69_prior_sensitivity.R` | Prior sensitivity audit: N(0,1), Student-t(3,0,0.5) and two alternative horseshoe priors; prior predictive check; temporal validation, individual uncertainty and age/bilirubin/INR under each prior |
+| `R/70_model_uncertainty.R` | Model-structure uncertainty: gamma, Weibull, log-normal and log-logistic families with LOO and stacking; horseshoe on all 19 candidates |
+| `R/71_updating_sensitivity.R` | Exploratory updating sensitivity: random update samples, random ordering, alternative partitions, calendar drift, discounted full update, bootstrap O/E |
+| `R/72_extras.R`, `R/73_prior_rope.R` | Time ratios per SD of the ML fits; prior probability of a negligible effect under each prior |
+| `R/74_loo_diagnostics.R` | Pareto-k diagnostics of every PSIS-LOO estimate (primary, family and full-candidate fits) |
+| `stan/aft_ext.stan`, `R/utils_ext.R` | Extended Stan model (Weibull and log-normal families, Student-t prior) and helpers for the sensitivity analyses |
 | `R/calculator_bAFT.R`, `results/posterior/*.csv` | Calculator (base R only) giving posterior predictive survival and TACE-failure risk with 95% credible intervals, from the posterior draws (model parameters only; no patient data) |
 | `R/utils_bayes.R` | Fitting (rstan), back-transformation, posterior predictive survival and cumulative incidence |
 | `R/utils_cr.R`, `R/utils_flexsurv.R`, `R/utils_models.R`, `R/utils_data.R`, `R/utils_metrics.R` | Competing-risks tools, maximum likelihood fitters, data reading, imputation and performance measures |
@@ -72,10 +79,10 @@ Plain-language definitions for readers less familiar with the statistical or the
 source("R/calculator_bAFT.R")
 bAFT_predict(age = 60, afp = 25, albumin = 3.5, bilirubin = 1.1, creatinine = 0.9, hemoglobin = 12.5, platelets = 120,
              size = 5, smoking = 0, multiple = 1, varices = 0, diabetes = 1)
-# survival 82% (77-87%) at 1 y, 55% (45-63%) at 2 y; failure 19% (15-24%) at 1 y, 34% (28-41%) at 2 y
+# survival 82% (77-87%) at 1 y, 55% (45-63%) at 2 y; failure 19% (15-23%) at 1 y, 34% (27-40%) at 2 y
 ```
 
-Units: age years, AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, platelets 10^9/L, size cm, binary inputs 0/1. See the Recommendations section of the paper before clinical use.
+Units: age years, AFP ng/mL, albumin and hemoglobin g/dL, bilirubin and creatinine mg/dL, platelets 10^9/L, size cm, binary inputs 0/1. See the Clinical implications section of the paper before clinical use.
 
 ## Priors
 
@@ -93,21 +100,24 @@ These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and 
 ## How to run
 
 1. Place the center's workbook in `data/hcc_workbook.xlsx` (not distributed).
-2. Run `bash run_all.sh` (about 2 hours on 2 cores; most of it MCMC).
+2. Run `bash run_all.sh` (about 2 hours on 2 cores for the primary analyses, scripts 60-67; the sensitivity analyses 68-73 add about 4 hours).
 
 **Requirements:** R 4.3.3 with `rstan`, `loo`, `survival`, `flexsurv` 2.4.0, `riskRegression` 2023.12.21, `cmprsk`, `prodlim`, `mice` 3.16.0,
 `readxl`, `jsonlite` and a C++ toolchain. Exact versions are in `results/main/session_info.txt`.
 
 ## Main results
 
-- **Prediction (RQ1):** with vague priors, Bayesian estimates and predictions reproduced maximum likelihood. The horseshoe prior slightly improved failure prediction (AUC 0.619 vs 0.611; calibration slope 0.66 vs 0.57) but compressed survival predictions (slope 1.11 vs 0.98). No difference in failure prediction was significant; of 20 comparisons with maximum likelihood, two very small Brier-score differences reached nominal significance.
-- **Age, bilirubin, INR (RQ2):** bilirubin very probably shortens survival (P = 0.99) and time to failure (P = 0.99). Age most probably has a negligible effect on survival (P = 0.70). INR remains uncertain.
-- **Individual uncertainty (RQ3):** median width of 95% credible intervals was 17 points for 24-month survival and 18 for 24-month failure risk. 61 and 85 of 381 later patients could not be placed confidently on either side of illustrative thresholds.
-- **Updating (RQ4):** recalibration with about 100 new patients corrected survival predictions (O/E 0.99). Recalibration did not stabilize failure predictions. A full update without discounting changed the models little.
+- **Prediction (RQ1):** with vague or weakly informative priors, Bayesian estimates and predictions reproduced maximum likelihood. The horseshoe prior slightly improved failure prediction (AUC 0.619 vs 0.611; calibration slope 0.66 vs 0.58) but compressed survival predictions (slope 1.11 vs 0.98). No difference was clinically relevant; 3 of 20 comparisons with maximum likelihood reached nominal significance, all very small.
+- **Age, bilirubin, INR (RQ2):** under all six priors, bilirubin probably shortens survival (P = 0.97-0.99) and time to failure (P = 0.92-0.99); age probably has a negligible effect on survival (P = 0.70-0.89); the data are uninformative about INR (under the horseshoe the posterior probability of a negligible effect stays close to its prior value). For failure, these conclusions are conditional on the selected model.
+- **Individual uncertainty (RQ3):** median width of 95% credible intervals was 17 points for 24-month survival and 18 for 24-month failure risk; 61 and 87 of 381 later patients could not be placed confidently on either side of illustrative thresholds.
+- **Updating (RQ4):** recalibration corrected survival predictions when update and test patients came from the same period, but no reliable minimum number of patients emerged (random samples of 100 from the earliest patients typically over-corrected). Recalibration did not improve failure predictions in any design.
+- **Model checks:** all fits converged (R-hat <= 1.01); all PSIS-LOO estimates reliable (max Pareto k 0.60). The gamma survival model passed posterior predictive checks; the failure model did not reproduce risk-group-specific incidence. For survival the gamma family is modestly preferred over Weibull and log-logistic; for failure the family is not identified (stacking spreads weight over log-normal, gamma and log-logistic).
 
 ## Notes
 
-- MCMC: 4 chains, 1,000 burn-in and 2,500 sampling iterations each (10,000 draws); all R-hat ≤ 1.002. Horseshoe fits use `adapt_delta = 0.999`; at most 2 divergent transitions per 10,000 draws remained.
+- MCMC: 4 chains, 1,000 warm-up and 2,500 sampling iterations each (10,000 draws); rank-normalized R-hat <= 1.002, bulk ESS >= 4,729, tail ESS >= 2,531. Horseshoe fits use `adapt_delta = 0.999`; at most 2 divergent transitions per 10,000 draws remained.
+- Updating fits start at the prior mean (`init_at_prior = TRUE`): with random initial values one chain of a small recalibration fit stalled where the gamma survival function is slow to evaluate. Convergence of every updating fit is recorded in `results/main/updating.json`.
+- The cumulative incidence is integrated with hazards held constant within 0.25-month steps (`cif_grid()` in `R/utils_bayes.R`), which keeps F1 + F2 + S1*S2 = 1 exactly. An earlier left-Riemann version overstated F1 for high-risk patients.
 - If a chain fails to initialize, all chains are refitted from zero initial values.
 - Covariates are standardized with development means and SDs; results are reported on the original scale.
 
@@ -118,4 +128,4 @@ These are implemented in `stan/aft.stan` and `R/utils_bayes.R` (`hs_tau0()` and 
 
 ## Contact
 
-Gamal Shiha (g_shiha@hotmail.com) · Ahmed Shiha (Ahmedgshiha@gmail.com) · Emmanuel Djegou (emmanueldjegou5@gmail.com)
+Gamal Shiha (g_shiha@hotmail.com) · Ahmed Shiha, Ph.D. (Ahmedgshiha@gmail.com) · Emmanuel Djegou (emmanueldjegou5@gmail.com)

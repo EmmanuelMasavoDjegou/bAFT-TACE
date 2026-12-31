@@ -28,7 +28,7 @@ build_data <- function() {
 # ---------- Bayesian fit; covariates standardized with the development means/SDs, results returned on the original scale ----------
 hs_tau0 <- function(K, n, p0 = 3) p0 / (K - p0) / sqrt(n)
 fit_bayes <- function(time, status, X, fam = c("gamma", "loglogistic"), prior = c("vague", "horseshoe", "mvn"), ctr = NULL, scl = NULL,
-                      offset = NULL, mu_prior = c(0, 10), ls_prior = c(0, 10), sd_beta = 10, mvn = NULL, mcmc = MCMC) {
+                      offset = NULL, mu_prior = c(0, 10), ls_prior = c(0, 10), sd_beta = 10, mvn = NULL, mcmc = MCMC, init_at_prior = FALSE) {
   fam <- match.arg(fam); prior <- match.arg(prior); K <- ncol(X); N <- length(time)
   if (K > 0) { if (is.null(ctr)) ctr <- colMeans(X); if (is.null(scl)) scl <- apply(X, 2, sd); Z <- sweep(sweep(X, 2, ctr), 2, scl, "/") } else Z <- matrix(0, N, 0)
   if (is.null(offset)) offset <- rep(0, N)
@@ -37,7 +37,12 @@ fit_bayes <- function(time, status, X, fam = c("gamma", "loglogistic"), prior = 
     hs_tau0 = if (K > 3) hs_tau0(K, N) else 1, hs_slab_scale = 2, hs_slab_df = 4, hs_nu = 1,
     mvn_m = if (prior == "mvn") mvn$m else rep(0, K + 2), mvn_L = if (prior == "mvn") t(chol(mvn$S)) else diag(K + 2))
   ctl <- list(adapt_delta = if (prior == "horseshoe") 0.999 else 0.95, max_treedepth = if (prior == "horseshoe") 14 else 12)
-  f <- sampling(STAN, data = sd, chains = mcmc$chains, warmup = mcmc$warmup, iter = mcmc$iter, seed = mcmc$seed, refresh = 0, control = ctl)
+  # updating fits start at the prior mean: random initial values of log sigma near 2 make the gamma survival function very slow
+  # to evaluate and can stall a chain for hours; the posterior is unaffected
+  ini <- "random"
+  if (init_at_prior) { th0 <- if (prior == "mvn") mvn$m else c(mu_prior[1], rep(0, K), ls_prior[1])
+    ini <- function() list(mu = th0[1], z = if (K > 0) th0[2:(K + 1)] else numeric(0), log_sigma = th0[K + 2]) }
+  f <- sampling(STAN, data = sd, chains = mcmc$chains, warmup = mcmc$warmup, iter = mcmc$iter, seed = mcmc$seed, refresh = 0, control = ctl, init = ini)
   # if any chain failed to initialize (random inits in (-2, 2) can give overflow), refit all chains from zero
   if (length(f@sim) == 0 || f@sim$chains < mcmc$chains || length(f@sim$samples) < mcmc$chains)
     f <- sampling(STAN, data = sd, chains = mcmc$chains, warmup = mcmc$warmup, iter = mcmc$iter, seed = mcmc$seed, refresh = 0, control = ctl, init = 0)
@@ -62,12 +67,20 @@ surv_draws <- function(M, X, grid, ndraw = 1000, offset = NULL) {
     out[k, , ] <- if (M$fam == "gamma") matrix(pgamma(rep(grid, each = nrow(X)), shape = 1 / s^2, scale = s^2 * exp(eta), lower.tail = FALSE), nrow(X))
       else 1 / (1 + exp(outer(-eta, log(grid), "+") / s)) }
   out }
+# cumulative incidence on a grid u from cause-specific survival functions s1, s2 (patients x grid points). Within each grid
+# interval the two cause-specific hazards are taken as constant, so that the increment of F1 is exact for that approximation:
+#   F1(u_j) - F1(u_{j-1}) = S(u_{j-1}) * dH1 / (dH1 + dH2) * {1 - exp(-(dH1 + dH2))},  S = s1 * s2,  and F1 + F2 + S = 1 exactly.
+cif_grid <- function(s1, s2, cause = 1) { s1 <- matrix(s1, ncol = ncol(as.matrix(s1))); s2 <- matrix(s2, ncol = ncol(s1))
+  S <- s1 * s2; Sm <- cbind(1, S[, -ncol(S), drop = FALSE])
+  d1 <- -t(apply(log(cbind(1, s1)), 1, diff)); d2 <- -t(apply(log(cbind(1, s2)), 1, diff)); if (ncol(s1) == 1) { d1 <- t(d1); d2 <- t(d2) }
+  dd <- d1 + d2; w <- ifelse(dd > 1e-12, (1 - exp(-dd)) / dd, 1); inc <- Sm * (if (cause == 1) d1 else d2) * w; inc[!is.finite(inc)] <- 0
+  if (ncol(inc) > 1) for (j in 2:ncol(inc)) inc[, j] <- inc[, j - 1] + inc[, j]
+  inc }
 # cumulative incidence of failure from the two cause-specific posteriors (draws paired at random; the likelihood factorizes by cause)
 cif_draws <- function(MF, MD, XF, XD, grid, ndraw = 1000, step = 0.25, offF = NULL, offD = NULL) {
-  u <- seq(step, max(grid), by = step); S1 <- surv_draws(MF, XF, u, ndraw, offF); set.seed(7); S2 <- surv_draws(MD, XD, u, ndraw, offD)
-  S2 <- S2[sample(dim(S2)[1]), , , drop = FALSE]; nd <- min(dim(S1)[1], dim(S2)[1]); out <- array(NA, c(nd, nrow(XF), length(grid)))
-  for (k in seq_len(nd)) { s1 <- S1[k, , ]; s2 <- S2[k, , ]; S <- s1 * s2; Sm <- cbind(1, S[, -ncol(S), drop = FALSE])
-    dH1 <- -t(apply(log(cbind(1, s1)), 1, diff)); inc <- Sm * dH1; inc[!is.finite(inc)] <- 0; F1 <- t(apply(inc, 1, cumsum)); out[k, , ] <- F1[, match(grid, u), drop = FALSE] }
+  u <- round(seq(step, max(grid), by = step), 8); S1 <- surv_draws(MF, XF, u, ndraw, offF); set.seed(7); S2 <- surv_draws(MD, XD, u, ndraw, offD)
+  S2 <- S2[sample(dim(S2)[1]), , , drop = FALSE]; nd <- min(dim(S1)[1], dim(S2)[1]); out <- array(NA, c(nd, nrow(XF), length(grid))); j <- match(round(grid, 8), u)
+  for (k in seq_len(nd)) out[k, , ] <- cif_grid(matrix(S1[k, , ], nrow(XF)), matrix(S2[k, , ], nrow(XF)))[, j, drop = FALSE]
   out }
 post_summ <- function(A) list(mean = apply(A, c(2, 3), mean), lo = apply(A, c(2, 3), quantile, 0.025), hi = apply(A, c(2, 3), quantile, 0.975))
 # maximum likelihood fits with the same structures (classical reference)
@@ -77,9 +90,8 @@ fit_ml <- function(time, status, X, fam) { DD <- data.frame(time = time, status 
   else { m <- survreg(Surv(time, status) ~ ., data = DD, dist = "loglogistic"); b <- coef(m); s <- m$scale
     list(par = c(b, log_sigma = log(s)), se = sqrt(diag(vcov(m))), loglik = m$loglik[2], fam = "loglogistic",
       S = function(Xn, grid) { eta <- b[1] + as.numeric(Xn %*% b[-1]); 1 / (1 + exp(outer(-eta, log(grid), "+") / s)) }) } }
-ml_cif <- function(mf, md, XF, XD, grid, step = 0.25) { u <- seq(step, max(grid), by = step); s1 <- mf$S(XF, u); s2 <- md$S(XD, u); S <- s1 * s2
-  Sm <- cbind(1, S[, -ncol(S), drop = FALSE]); dH1 <- -t(apply(log(cbind(1, s1)), 1, diff)); inc <- Sm * dH1; inc[!is.finite(inc)] <- 0
-  F1 <- t(apply(inc, 1, cumsum)); F1[, match(grid, u), drop = FALSE] }
+ml_cif <- function(mf, md, XF, XD, grid, step = 0.25) { u <- round(seq(step, max(grid), by = step), 8)
+  cif_grid(mf$S(XF, u), md$S(XD, u))[, match(round(grid, 8), u), drop = FALSE] }
 tr_summary <- function(M, unit = NULL) { D <- M$draws[, -c(1, ncol(M$draws)), drop = FALSE]
   if (!is.null(unit)) D <- sweep(D, 2, unit[colnames(D)], "*")
   data.frame(term = colnames(D), TR_median = apply(exp(D), 2, median), lo = apply(exp(D), 2, quantile, .025), hi = apply(exp(D), 2, quantile, .975),

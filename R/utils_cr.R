@@ -165,9 +165,8 @@ proc_pcs <- function(dev, CSP, fams = PFAM, fixed = NULL) { out <- list(type = "
     fits <- lapply(setNames(nm = ff), function(fm) tryCatch(fit_family(DD, A$terms, fm), error = function(e) NULL)); fits <- fits[!sapply(fits, is.null)]
     best <- names(which.min(sapply(fits, `[[`, "AIC"))); out[[nm]] <- list(model = fits[[best]], key = best, SEL = m$SEL, spec = m$spec, aic = sapply(fits, `[[`, "AIC")) }
   out }
-pred_pcs <- function(B, df, grid = HOR, step = 0.25) { u <- seq(step, max(grid), by = step)
+pred_pcs <- function(B, df, grid = HOR, step = 0.25) { u <- round(seq(step, max(grid), by = step), 8)
   X1 <- add_terms(df, B$failure$SEL, B$failure$spec)$df; X2 <- add_terms(df, B$death$SEL, B$death$spec)$df
   S1 <- matrix(B$failure$model$S(X1, u), nrow(df)); S2 <- matrix(B$death$model$S(X2, u), nrow(df))
-  S <- S1 * S2; Sm <- cbind(1, S[, -ncol(S), drop = FALSE]); dH1 <- -t(apply(log(cbind(1, S1)), 1, diff))
-  inc <- Sm * dH1; inc[!is.finite(inc)] <- 0; F1 <- t(apply(inc, 1, cumsum)); pmin(pmax(F1[, match(grid, u), drop = FALSE], 0), 1) }
+  pmin(pmax(cif_grid(S1, S2)[, match(round(grid, 8), u), drop = FALSE], 0), 1) }
 predict_any <- function(M, df, grid = HOR) switch(M$type, FG = pred_cif(M, df, grid), CS = pred_cif(M, df, grid), FGTD = pred_fgtd(M, df, grid), PCS = pred_pcs(M, df, grid))

@@ -1,0 +1,1068 @@
+{
+  "fam_os_coef": {
+    "gamma": [
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.997528,
+        "lo": 0.995576,
+        "hi": 0.999546,
+        "p_shorter": 0.991333
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.856318,
+        "lo": 0.812533,
+        "hi": 0.904393,
+        "p_shorter": 1
+      },
+      {
+        "term": "alb",
+        "TR_median": 1.137197,
+        "lo": 1.004227,
+        "hi": 1.287734,
+        "p_shorter": 0.021833
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.815972,
+        "lo": 0.703715,
+        "hi": 0.948622,
+        "p_shorter": 0.997333
+      },
+      {
+        "term": "lcr",
+        "TR_median": 1.1609,
+        "lo": 0.959225,
+        "hi": 1.400608,
+        "p_shorter": 0.055833
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.062144,
+        "lo": 1.029155,
+        "hi": 1.096599,
+        "p_shorter": 0.000333
+      },
+      {
+        "term": "size",
+        "TR_median": 0.926346,
+        "lo": 0.90169,
+        "hi": 0.952858,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.786669,
+        "lo": 0.683365,
+        "hi": 0.90517,
+        "p_shorter": 1
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.85252,
+        "lo": 0.756409,
+        "hi": 0.960703,
+        "p_shorter": 0.996333
+      },
+      {
+        "term": "varices",
+        "TR_median": 1.329564,
+        "lo": 1.162097,
+        "hi": 1.516958,
+        "p_shorter": 0
+      },
+      {
+        "term": "dm",
+        "TR_median": 0.904938,
+        "lo": 0.790348,
+        "hi": 1.041243,
+        "p_shorter": 0.923167
+      }
+    ],
+    "weibull": [
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.99749,
+        "lo": 0.995673,
+        "hi": 0.999448,
+        "p_shorter": 0.992167
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.858344,
+        "lo": 0.818445,
+        "hi": 0.904143,
+        "p_shorter": 1
+      },
+      {
+        "term": "alb",
+        "TR_median": 1.14106,
+        "lo": 1.013692,
+        "hi": 1.280473,
+        "p_shorter": 0.014333
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.814054,
+        "lo": 0.705436,
+        "hi": 0.939591,
+        "p_shorter": 0.997333
+      },
+      {
+        "term": "lcr",
+        "TR_median": 1.196107,
+        "lo": 0.991518,
+        "hi": 1.438792,
+        "p_shorter": 0.030833
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.057714,
+        "lo": 1.025899,
+        "hi": 1.090845,
+        "p_shorter": 0
+      },
+      {
+        "term": "size",
+        "TR_median": 0.931594,
+        "lo": 0.907722,
+        "hi": 0.956566,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.783146,
+        "lo": 0.681892,
+        "hi": 0.901036,
+        "p_shorter": 0.999833
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.853604,
+        "lo": 0.758893,
+        "hi": 0.959688,
+        "p_shorter": 0.996
+      },
+      {
+        "term": "varices",
+        "TR_median": 1.316833,
+        "lo": 1.158815,
+        "hi": 1.503246,
+        "p_shorter": 0.000167
+      },
+      {
+        "term": "dm",
+        "TR_median": 0.890114,
+        "lo": 0.781677,
+        "hi": 1.016012,
+        "p_shorter": 0.955333
+      }
+    ],
+    "lognormal": [
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.998469,
+        "lo": 0.996127,
+        "hi": 1.000812,
+        "p_shorter": 0.905167
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.868556,
+        "lo": 0.814904,
+        "hi": 0.926574,
+        "p_shorter": 1
+      },
+      {
+        "term": "alb",
+        "TR_median": 1.134765,
+        "lo": 0.98359,
+        "hi": 1.304684,
+        "p_shorter": 0.042667
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.819581,
+        "lo": 0.697304,
+        "hi": 0.962504,
+        "p_shorter": 0.9915
+      },
+      {
+        "term": "lcr",
+        "TR_median": 1.156473,
+        "lo": 0.938595,
+        "hi": 1.430179,
+        "p_shorter": 0.083833
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.06359,
+        "lo": 1.024458,
+        "hi": 1.103072,
+        "p_shorter": 0.000667
+      },
+      {
+        "term": "size",
+        "TR_median": 0.916562,
+        "lo": 0.886303,
+        "hi": 0.948419,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.80522,
+        "lo": 0.686214,
+        "hi": 0.944523,
+        "p_shorter": 0.996333
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.869968,
+        "lo": 0.760604,
+        "hi": 0.992588,
+        "p_shorter": 0.9805
+      },
+      {
+        "term": "varices",
+        "TR_median": 1.383408,
+        "lo": 1.189636,
+        "hi": 1.613263,
+        "p_shorter": 0
+      },
+      {
+        "term": "dm",
+        "TR_median": 0.968859,
+        "lo": 0.826898,
+        "hi": 1.136582,
+        "p_shorter": 0.660833
+      }
+    ],
+    "loglogistic": [
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.997852,
+        "lo": 0.995718,
+        "hi": 1.000006,
+        "p_shorter": 0.974333
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.85677,
+        "lo": 0.807985,
+        "hi": 0.908733,
+        "p_shorter": 1
+      },
+      {
+        "term": "alb",
+        "TR_median": 1.137295,
+        "lo": 0.993452,
+        "hi": 1.299344,
+        "p_shorter": 0.031
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.833957,
+        "lo": 0.716887,
+        "hi": 0.973597,
+        "p_shorter": 0.988333
+      },
+      {
+        "term": "lcr",
+        "TR_median": 1.078175,
+        "lo": 0.879941,
+        "hi": 1.329411,
+        "p_shorter": 0.234167
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.072155,
+        "lo": 1.035432,
+        "hi": 1.110484,
+        "p_shorter": 0
+      },
+      {
+        "term": "size",
+        "TR_median": 0.913629,
+        "lo": 0.884036,
+        "hi": 0.943853,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.79923,
+        "lo": 0.68199,
+        "hi": 0.933728,
+        "p_shorter": 0.996167
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.860158,
+        "lo": 0.755408,
+        "hi": 0.97628,
+        "p_shorter": 0.989333
+      },
+      {
+        "term": "varices",
+        "TR_median": 1.327171,
+        "lo": 1.157244,
+        "hi": 1.524956,
+        "p_shorter": 0.000167
+      },
+      {
+        "term": "dm",
+        "TR_median": 0.952393,
+        "lo": 0.82433,
+        "hi": 1.103199,
+        "p_shorter": 0.747167
+      }
+    ]
+  },
+  "fam_os_sigma": {
+    "gamma": 0.69776,
+    "weibull": 0.654767,
+    "lognormal": 0.814529,
+    "loglogistic": 0.448755
+  },
+  "fam_os_pk": {
+    "gamma": 0,
+    "weibull": 0,
+    "lognormal": 0,
+    "loglogistic": 0
+  },
+  "fam_f_coef": {
+    "gamma": [
+      {
+        "term": "age",
+        "TR_median": 1.01348,
+        "lo": 0.997904,
+        "hi": 1.02998,
+        "p_shorter": 0.0455
+      },
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.995762,
+        "lo": 0.992517,
+        "hi": 0.999131,
+        "p_shorter": 0.992
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.787061,
+        "lo": 0.719057,
+        "hi": 0.862634,
+        "p_shorter": 1
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.659995,
+        "lo": 0.500161,
+        "hi": 0.856001,
+        "p_shorter": 0.998167
+      },
+      {
+        "term": "size",
+        "TR_median": 0.870695,
+        "lo": 0.829514,
+        "hi": 0.914515,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.755702,
+        "lo": 0.585077,
+        "hi": 0.981263,
+        "p_shorter": 0.982
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.749793,
+        "lo": 0.607807,
+        "hi": 0.922415,
+        "p_shorter": 0.997333
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.071328,
+        "lo": 1.010438,
+        "hi": 1.135592,
+        "p_shorter": 0.009167
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.998753,
+        "lo": 0.997171,
+        "hi": 1.000435,
+        "p_shorter": 0.928667
+      }
+    ],
+    "weibull": [
+      {
+        "term": "age",
+        "TR_median": 1.013574,
+        "lo": 0.99775,
+        "hi": 1.029976,
+        "p_shorter": 0.047
+      },
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.995656,
+        "lo": 0.992427,
+        "hi": 0.999101,
+        "p_shorter": 0.992333
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.784743,
+        "lo": 0.718448,
+        "hi": 0.862196,
+        "p_shorter": 1
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.654111,
+        "lo": 0.494497,
+        "hi": 0.859838,
+        "p_shorter": 0.999167
+      },
+      {
+        "term": "size",
+        "TR_median": 0.870804,
+        "lo": 0.828629,
+        "hi": 0.91525,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.753481,
+        "lo": 0.58057,
+        "hi": 0.982177,
+        "p_shorter": 0.9805
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.74565,
+        "lo": 0.598956,
+        "hi": 0.93198,
+        "p_shorter": 0.995667
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.071352,
+        "lo": 1.00967,
+        "hi": 1.135855,
+        "p_shorter": 0.012833
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.998774,
+        "lo": 0.997108,
+        "hi": 1.000451,
+        "p_shorter": 0.927833
+      }
+    ],
+    "lognormal": [
+      {
+        "term": "age",
+        "TR_median": 1.016421,
+        "lo": 0.998497,
+        "hi": 1.034922,
+        "p_shorter": 0.039167
+      },
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.995806,
+        "lo": 0.991617,
+        "hi": 1.000029,
+        "p_shorter": 0.974667
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.766388,
+        "lo": 0.681444,
+        "hi": 0.856894,
+        "p_shorter": 1
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.685797,
+        "lo": 0.50764,
+        "hi": 0.928988,
+        "p_shorter": 0.992
+      },
+      {
+        "term": "size",
+        "TR_median": 0.826025,
+        "lo": 0.774384,
+        "hi": 0.880669,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.79766,
+        "lo": 0.584106,
+        "hi": 1.07834,
+        "p_shorter": 0.934
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.793875,
+        "lo": 0.625419,
+        "hi": 1.028097,
+        "p_shorter": 0.9625
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.077903,
+        "lo": 1.008124,
+        "hi": 1.150675,
+        "p_shorter": 0.012833
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.998395,
+        "lo": 0.996469,
+        "hi": 1.00037,
+        "p_shorter": 0.9425
+      }
+    ],
+    "loglogistic": [
+      {
+        "term": "age",
+        "TR_median": 1.014299,
+        "lo": 0.997087,
+        "hi": 1.032973,
+        "p_shorter": 0.049833
+      },
+      {
+        "term": "afp_fp1",
+        "TR_median": 0.995312,
+        "lo": 0.991428,
+        "hi": 0.999263,
+        "p_shorter": 0.991167
+      },
+      {
+        "term": "afp_fp2",
+        "TR_median": 0.766488,
+        "lo": 0.68761,
+        "hi": 0.852929,
+        "p_shorter": 1
+      },
+      {
+        "term": "lbili",
+        "TR_median": 0.676588,
+        "lo": 0.503789,
+        "hi": 0.897534,
+        "p_shorter": 0.996333
+      },
+      {
+        "term": "size",
+        "TR_median": 0.831235,
+        "lo": 0.780941,
+        "hi": 0.884749,
+        "p_shorter": 1
+      },
+      {
+        "term": "smoking",
+        "TR_median": 0.796114,
+        "lo": 0.603931,
+        "hi": 1.057617,
+        "p_shorter": 0.9405
+      },
+      {
+        "term": "multi",
+        "TR_median": 0.775283,
+        "lo": 0.610313,
+        "hi": 0.980855,
+        "p_shorter": 0.984
+      },
+      {
+        "term": "hgb",
+        "TR_median": 1.076467,
+        "lo": 1.007834,
+        "hi": 1.146034,
+        "p_shorter": 0.014167
+      },
+      {
+        "term": "plt",
+        "TR_median": 0.998353,
+        "lo": 0.99654,
+        "hi": 1.000235,
+        "p_shorter": 0.956833
+      }
+    ]
+  },
+  "fam_f_pk": {
+    "gamma": 0,
+    "weibull": 0,
+    "lognormal": 0,
+    "loglogistic": 0
+  },
+  "fam_os": {
+    "elpd": [-2470.207137, -2475.527628, -2490.496053, -2477.601887],
+    "compare": [
+      {
+        "elpd_diff": 0,
+        "se_diff": 0
+      },
+      {
+        "elpd_diff": -5.320491,
+        "se_diff": 2.9053
+      },
+      {
+        "elpd_diff": -7.39475,
+        "se_diff": 4.752928
+      },
+      {
+        "elpd_diff": -20.288916,
+        "se_diff": 8.777154
+      }
+    ],
+    "weights": {
+      "stacking": [0.576081, 0.190674, 0.05208, 0.181165],
+      "pbma": [0.853623, 0.06723, 0.001133, 0.078013]
+    },
+    "diag": {
+      "OS gamma": {
+        "rhat_max": 1.002973,
+        "ess_bulk_min": 5559.095337,
+        "divergences": 0
+      },
+      "OS weibull": {
+        "rhat_max": 1.002077,
+        "ess_bulk_min": 5672.058449,
+        "divergences": 0
+      },
+      "OS lognormal": {
+        "rhat_max": 1.002916,
+        "ess_bulk_min": 4870.179772,
+        "divergences": 0
+      },
+      "OS loglogistic": {
+        "rhat_max": 1.001897,
+        "ess_bulk_min": 5113.926765,
+        "divergences": 0
+      }
+    },
+    "validation": [
+      [0.658961, 0.164524, 1.19343, 1.187306, 1.005082],
+      [0.657802, 0.165643, 1.168496, 1.218646, 1.056789],
+      [0.663062, 0.162495, 1.131028, 1.113998, 1.038986],
+      [0.662877, 0.163489, 1.214065, 1.141043, 0.935278],
+      [0.659701, 0.164189, 1.188838, 1.180378, 1.009912]
+    ],
+    "maxabs_vs_gamma_S24": [0, 0.046717, 0.10934, 0.1072, 0.016801]
+  },
+  "fam_f": {
+    "elpd": [-1571.305286, -1572.123462, -1569.806983, -1567.62828],
+    "compare": [
+      {
+        "elpd_diff": 0,
+        "se_diff": 0
+      },
+      {
+        "elpd_diff": -2.178703,
+        "se_diff": 2.695911
+      },
+      {
+        "elpd_diff": -3.677006,
+        "se_diff": 3.786628
+      },
+      {
+        "elpd_diff": -4.495181,
+        "se_diff": 3.88118
+      }
+    ],
+    "weights": {
+      "stacking": [0.369273, 0.000023, 0.448613, 0.182091],
+      "pbma": [0.129424, 0.065208, 0.231919, 0.573448]
+    },
+    "diag": {
+      "F gamma": {
+        "rhat_max": 1.000923,
+        "ess_bulk_min": 4574.476051,
+        "divergences": 0
+      },
+      "F weibull": {
+        "rhat_max": 1.001404,
+        "ess_bulk_min": 4805.389923,
+        "divergences": 0
+      },
+      "F lognormal": {
+        "rhat_max": 1.001702,
+        "ess_bulk_min": 5389.746108,
+        "divergences": 0
+      },
+      "F loglogistic": {
+        "rhat_max": 1.001464,
+        "ess_bulk_min": 5631.042365,
+        "divergences": 0
+      }
+    },
+    "validation": [
+      [0.600691, 0.228723, 0.013312, 1.261763, 1.116875, 0.611874],
+      [0.600601, 0.228504, 0.014259, 1.246969, 1.116527, 0.619929],
+      [0.61193, 0.226913, 0.021121, 1.116058, 1.034773, 0.625166],
+      [0.610187, 0.228314, 0.015076, 1.164755, 1.053375, 0.591917],
+      [0.608594, 0.227424, 0.018919, 1.175117, 1.067175, 0.620218]
+    ],
+    "maxabs_vs_ll_F24": [0.167144, 0.171322, 0.033888, 0, 0.064344]
+  },
+  "full_os": {
+    "tr": [
+      {
+        "term": "age",
+        "TR_sd": 0.999147,
+        "lo": 0.957844,
+        "hi": 1.036919,
+        "p_nonneg": 0.0265,
+        "selected": false
+      },
+      {
+        "term": "afp_fp1",
+        "TR_sd": 0.976059,
+        "lo": 0.844928,
+        "hi": 1.02735,
+        "p_nonneg": 0.361833,
+        "selected": true
+      },
+      {
+        "term": "afp_fp2",
+        "TR_sd": 0.794426,
+        "lo": 0.699712,
+        "hi": 0.865508,
+        "p_nonneg": 1,
+        "selected": true
+      },
+      {
+        "term": "alb",
+        "TR_sd": 1.045733,
+        "lo": 0.994217,
+        "hi": 1.124721,
+        "p_nonneg": 0.457833,
+        "selected": true
+      },
+      {
+        "term": "lbili",
+        "TR_sd": 0.938614,
+        "lo": 0.87165,
+        "hi": 1.002038,
+        "p_nonneg": 0.6395,
+        "selected": true
+      },
+      {
+        "term": "inr",
+        "TR_sd": 0.993549,
+        "lo": 0.935878,
+        "hi": 1.024022,
+        "p_nonneg": 0.076333,
+        "selected": false
+      },
+      {
+        "term": "lcr",
+        "TR_sd": 1.020306,
+        "lo": 0.98492,
+        "hi": 1.091316,
+        "p_nonneg": 0.1995,
+        "selected": true
+      },
+      {
+        "term": "plt",
+        "TR_sd": 0.99639,
+        "lo": 0.942162,
+        "hi": 1.031198,
+        "p_nonneg": 0.055333,
+        "selected": false
+      },
+      {
+        "term": "hgb",
+        "TR_sd": 1.095769,
+        "lo": 1.010284,
+        "hi": 1.173103,
+        "p_nonneg": 0.864667,
+        "selected": true
+      },
+      {
+        "term": "size",
+        "TR_sd": 0.871449,
+        "lo": 0.822989,
+        "hi": 0.927699,
+        "p_nonneg": 0.996667,
+        "selected": true
+      },
+      {
+        "term": "male",
+        "TR_sd": 1.001262,
+        "lo": 0.963045,
+        "hi": 1.051285,
+        "p_nonneg": 0.0385,
+        "selected": false
+      },
+      {
+        "term": "daa",
+        "TR_sd": 1.003134,
+        "lo": 0.969698,
+        "hi": 1.055524,
+        "p_nonneg": 0.041,
+        "selected": false
+      },
+      {
+        "term": "dm",
+        "TR_sd": 0.988643,
+        "lo": 0.929533,
+        "hi": 1.017734,
+        "p_nonneg": 0.106333,
+        "selected": true
+      },
+      {
+        "term": "htn",
+        "TR_sd": 0.995948,
+        "lo": 0.94344,
+        "hi": 1.026896,
+        "p_nonneg": 0.049667,
+        "selected": false
+      },
+      {
+        "term": "smoking",
+        "TR_sd": 0.923785,
+        "lo": 0.866835,
+        "hi": 0.996697,
+        "p_nonneg": 0.800167,
+        "selected": true
+      },
+      {
+        "term": "ps1",
+        "TR_sd": 1.002711,
+        "lo": 0.971106,
+        "hi": 1.053277,
+        "p_nonneg": 0.036167,
+        "selected": false
+      },
+      {
+        "term": "childB",
+        "TR_sd": 1.002163,
+        "lo": 0.96647,
+        "hi": 1.062975,
+        "p_nonneg": 0.054333,
+        "selected": false
+      },
+      {
+        "term": "multi",
+        "TR_sd": 0.95068,
+        "lo": 0.886277,
+        "hi": 1.003505,
+        "p_nonneg": 0.521667,
+        "selected": true
+      },
+      {
+        "term": "varices",
+        "TR_sd": 1.107864,
+        "lo": 1.030023,
+        "hi": 1.176354,
+        "p_nonneg": 0.942333,
+        "selected": true
+      },
+      {
+        "term": "ascites",
+        "TR_sd": 0.988538,
+        "lo": 0.926568,
+        "hi": 1.021085,
+        "p_nonneg": 0.126333,
+        "selected": false
+      }
+    ],
+    "diag": {
+      "rhat_max": 1.002232,
+      "ess_bulk_min": 3261.339036,
+      "ess_tail_min": 1692.036067,
+      "divergences": 2,
+      "treedepth_hits": 0,
+      "ebfmi_min": 0.669509
+    },
+    "elpd": [-2477.363105, 26.9974],
+    "validation": [
+      [0.663818, 0.163841, 1.21817, 1.186058, 1.11027],
+      [0.667784, 0.163118, 1.206183, 1.177186, 1.187744]
+    ]
+  },
+  "full_f": {
+    "tr": [
+      {
+        "term": "age",
+        "TR_sd": 1.027406,
+        "lo": 0.982323,
+        "hi": 1.200769,
+        "p_nonneg": 0.384167,
+        "selected": true
+      },
+      {
+        "term": "afp_fp1",
+        "TR_sd": 0.989454,
+        "lo": 0.741465,
+        "hi": 1.040457,
+        "p_nonneg": 0.328167,
+        "selected": true
+      },
+      {
+        "term": "afp_fp2",
+        "TR_sd": 0.714494,
+        "lo": 0.553332,
+        "hi": 0.82781,
+        "p_nonneg": 0.998167,
+        "selected": true
+      },
+      {
+        "term": "alb",
+        "TR_sd": 1.006149,
+        "lo": 0.970975,
+        "hi": 1.141212,
+        "p_nonneg": 0.19,
+        "selected": false
+      },
+      {
+        "term": "lbili",
+        "TR_sd": 0.968098,
+        "lo": 0.81537,
+        "hi": 1.017404,
+        "p_nonneg": 0.423833,
+        "selected": true
+      },
+      {
+        "term": "inr",
+        "TR_sd": 0.997473,
+        "lo": 0.904232,
+        "hi": 1.041672,
+        "p_nonneg": 0.129667,
+        "selected": false
+      },
+      {
+        "term": "lcr",
+        "TR_sd": 1.002069,
+        "lo": 0.95696,
+        "hi": 1.0919,
+        "p_nonneg": 0.116333,
+        "selected": false
+      },
+      {
+        "term": "plt",
+        "TR_sd": 0.992403,
+        "lo": 0.856082,
+        "hi": 1.029884,
+        "p_nonneg": 0.235667,
+        "selected": true
+      },
+      {
+        "term": "hgb",
+        "TR_sd": 1.011299,
+        "lo": 0.975722,
+        "hi": 1.160048,
+        "p_nonneg": 0.246667,
+        "selected": true
+      },
+      {
+        "term": "size",
+        "TR_sd": 0.692642,
+        "lo": 0.610553,
+        "hi": 0.787509,
+        "p_nonneg": 1,
+        "selected": true
+      },
+      {
+        "term": "male",
+        "TR_sd": 1.001746,
+        "lo": 0.955647,
+        "hi": 1.095222,
+        "p_nonneg": 0.113667,
+        "selected": false
+      },
+      {
+        "term": "daa",
+        "TR_sd": 0.999511,
+        "lo": 0.930462,
+        "hi": 1.052543,
+        "p_nonneg": 0.091333,
+        "selected": false
+      },
+      {
+        "term": "dm",
+        "TR_sd": 0.999885,
+        "lo": 0.940534,
+        "hi": 1.060116,
+        "p_nonneg": 0.083667,
+        "selected": false
+      },
+      {
+        "term": "htn",
+        "TR_sd": 1.000395,
+        "lo": 0.945105,
+        "hi": 1.066562,
+        "p_nonneg": 0.085,
+        "selected": false
+      },
+      {
+        "term": "smoking",
+        "TR_sd": 0.98995,
+        "lo": 0.871765,
+        "hi": 1.028225,
+        "p_nonneg": 0.238,
+        "selected": true
+      },
+      {
+        "term": "ps1",
+        "TR_sd": 1.000547,
+        "lo": 0.946227,
+        "hi": 1.068249,
+        "p_nonneg": 0.082833,
+        "selected": false
+      },
+      {
+        "term": "childB",
+        "TR_sd": 0.999964,
+        "lo": 0.934813,
+        "hi": 1.069642,
+        "p_nonneg": 0.096833,
+        "selected": false
+      },
+      {
+        "term": "multi",
+        "TR_sd": 0.976721,
+        "lo": 0.8384,
+        "hi": 1.018718,
+        "p_nonneg": 0.369833,
+        "selected": true
+      },
+      {
+        "term": "varices",
+        "TR_sd": 1.00234,
+        "lo": 0.958685,
+        "hi": 1.094675,
+        "p_nonneg": 0.112,
+        "selected": false
+      },
+      {
+        "term": "ascites",
+        "TR_sd": 0.989402,
+        "lo": 0.866177,
+        "hi": 1.027812,
+        "p_nonneg": 0.247833,
+        "selected": false
+      }
+    ],
+    "diag": {
+      "rhat_max": 1.001529,
+      "ess_bulk_min": 3232.874493,
+      "ess_tail_min": 4074.727193,
+      "divergences": 0,
+      "treedepth_hits": 0,
+      "ebfmi_min": 0.69729
+    },
+    "elpd": [-1573.939004, 49.055769],
+    "validation": [
+      [0.61841, 0.225257, 0.028265, 1.198638, 1.064023, 0.677617],
+      [0.6278, 0.222986, 0.038061, 1.192644, 1.057915, 0.735271]
+    ]
+  },
+  "elpd_selected_horseshoe": {
+    "OS": [-2472.751167, 27.180895],
+    "F": [-1570.243499, 49.100661]
+  }
+}
